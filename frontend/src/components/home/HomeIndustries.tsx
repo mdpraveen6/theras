@@ -1,9 +1,10 @@
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { WaveArt } from "@/components/ui/WaveArt";
+import { SectionIntro } from "@/components/ui/motion/SectionIntro";
+import { Stagger, StaggerLink } from "@/components/ui/motion/Stagger";
 import { industries } from "@/data/industries";
 import { services } from "@/data/services";
 import { cn } from "@/lib/utils";
@@ -28,27 +29,21 @@ export function HomeIndustries() {
       <Container className="relative">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
-            <p className="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-accent dark:text-[#c4b5fd]">
-              <span
-                className="h-px w-6 bg-accent dark:bg-[#c4b5fd]"
-                aria-hidden="true"
-              />
-              Industries
-            </p>
-            <h2
-              id="industries-heading"
-              className="mt-5 text-[36px] font-light leading-[1.01] tracking-[-0.045em] text-foreground sm:text-[52px] lg:text-[64px] dark:text-white"
-            >
-              Built around how your sector{" "}
-              <span className="italic text-accent dark:text-[#c4b5fd]">
-                actually works.
-              </span>
-            </h2>
-            <p className="mt-5 max-w-2xl text-[15px] leading-7 text-muted sm:text-base dark:text-white/60">
-              The same core capabilities, shaped around the realities of your
-              market. These are the sectors where our thinking applies most
-              directly.
-            </p>
+            <SectionIntro
+              eyebrow="Industries"
+              title={
+                <>
+                  Built around how your sector{" "}
+                  <span className="italic text-accent dark:text-[#c4b5fd]">
+                    actually works.
+                  </span>
+                </>
+              }
+              description="The same core capabilities, shaped around the realities of your market. These are the sectors where our thinking applies most directly."
+              titleId="industries-heading"
+              titleClassName="text-[36px] leading-[1.01] tracking-[-0.045em] sm:text-[52px] lg:text-[64px]"
+              descriptionClassName="max-w-2xl"
+            />
           </div>
           <ButtonLink
             href="/industries"
@@ -60,7 +55,7 @@ export function HomeIndustries() {
           </ButtonLink>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-6">
+        <Stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 lg:grid-cols-6">
           {industries.map((industry, index) => {
             const featured = index < 2;
             const linkedServices = industry.services
@@ -68,9 +63,10 @@ export function HomeIndustries() {
               .filter((service) => service !== undefined);
 
             return (
-              <Link
+              <StaggerLink
                 key={industry.slug}
                 href="/industries"
+                variant="fade"
                 className={cn(
                   "group relative flex flex-col overflow-hidden border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent/70 hover:shadow-[0_36px_80px_-54px_rgba(10,8,56,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:border-white/10 dark:bg-[#120d18] dark:hover:shadow-none",
                   featured
@@ -181,10 +177,10 @@ export function HomeIndustries() {
                     />
                   </div>
                 </div>
-              </Link>
+              </StaggerLink>
             );
           })}
-        </div>
+        </Stagger>
       </Container>
     </section>
   );

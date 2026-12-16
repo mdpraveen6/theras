@@ -256,6 +256,59 @@
     );
   }
 
+  /* Soft light sweep across solid buttons on hover. */
+  .btn-sheen::after,
+  .btn-sheen-dark::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    top: -25%;
+    bottom: -25%;
+    left: -60%;
+    width: 45%;
+    transform: translateX(-140%) skewX(-18deg);
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-sheen::after {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.32),
+      transparent
+    );
+  }
+
+  .btn-sheen-dark::after {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(10, 8, 56, 0.14),
+      transparent
+    );
+  }
+
+  .btn-sheen:hover::after,
+  .btn-sheen:focus-visible::after,
+  .btn-sheen-dark:hover::after,
+  .btn-sheen-dark:focus-visible::after {
+    transform: translateX(380%) skewX(-18deg);
+  }
+
+  /* Underline that draws in from the left on hover. */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .link-draw:hover,
+  .link-draw:focus-visible {
+    background-size: 100% 1px;
+  }
+
   .noise-overlay {
     position: relative;
   }
@@ -586,6 +639,11 @@
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .btn-sheen::after,
+  .btn-sheen-dark::after {
+    display: none;
   }
 
   .page-transition {

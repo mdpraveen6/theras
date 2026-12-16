@@ -2,8 +2,11 @@
 
 import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
+import { motion } from "framer-motion";
 import type { FAQ } from "@/types";
 import { cn } from "@/lib/utils";
+import { EASE_OUT } from "@/lib/motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 export function FAQAccordion({
   faqs,
@@ -13,6 +16,7 @@ export function FAQAccordion({
   className?: string;
 }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const reduce = useReducedMotion();
 
   return (
     <div
@@ -63,23 +67,30 @@ export function FAQAccordion({
                 </span>
               </button>
             </h3>
-            <div
+            <motion.div
               id={contentId}
               role="region"
               aria-labelledby={buttonId}
-              className={cn(
-                "grid transition-all duration-300 ease-out",
+              initial={false}
+              animate={
                 open
-                  ? "grid-rows-[1fr] opacity-100"
-                  : "grid-rows-[0fr] opacity-0",
-              )}
+                  ? { height: "auto", opacity: 1 }
+                  : { height: 0, opacity: 0 }
+              }
+              transition={
+                reduce
+                  ? { duration: 0 }
+                  : {
+                      height: { duration: 0.34, ease: EASE_OUT },
+                      opacity: { duration: 0.24, ease: EASE_OUT },
+                    }
+              }
+              className="overflow-hidden"
             >
-              <div className="overflow-hidden">
-                <p className="max-w-2xl pb-6 pr-10 text-sm leading-7 text-muted sm:pr-14 sm:text-[15px]">
-                  {faq.answer}
-                </p>
-              </div>
-            </div>
+              <p className="max-w-2xl pb-6 pr-10 text-sm leading-7 text-muted sm:pr-14 sm:text-[15px]">
+                {faq.answer}
+              </p>
+            </motion.div>
           </div>
         );
       })}

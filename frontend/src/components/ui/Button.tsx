@@ -12,18 +12,18 @@ type Variant =
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none border border-transparent text-[11px] font-semibold uppercase leading-none tracking-[0.14em] transition-colors duration-200 disabled:pointer-events-none disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "group relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-none border border-transparent text-[11px] font-semibold uppercase leading-none tracking-[0.14em] transition-[background-color,color,border-color,box-shadow,transform] duration-200 active:scale-[0.985] disabled:pointer-events-none disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-accent text-white hover:bg-accent-hover dark:text-[#1c0710]",
+    "btn-sheen bg-accent text-white hover:bg-accent-hover dark:text-[#1c0710]",
   secondary:
     "border-foreground/25 bg-transparent text-foreground hover:border-accent hover:text-accent",
   ghost: "text-foreground hover:text-accent",
   whatsapp:
-    "bg-[#25D366] text-[#062b16] hover:bg-[#1ebe5a]",
+    "btn-sheen bg-[#25D366] text-[#062b16] hover:bg-[#1ebe5a]",
   inverse:
-    "bg-white text-ink hover:bg-cream",
+    "btn-sheen-dark bg-white text-ink hover:bg-cream",
   "outline-inverse":
     "border-foreground/30 bg-transparent text-foreground hover:border-accent hover:text-accent dark:border-white/50 dark:text-white dark:hover:border-white dark:hover:bg-white dark:hover:text-ink",
 };

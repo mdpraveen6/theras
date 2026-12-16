@@ -16,6 +16,9 @@ import { FAQAccordion } from "@/components/ui/FAQAccordion";
 import { CTASection } from "@/components/ui/CTASection";
 import { WaveArt } from "@/components/ui/WaveArt";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { SectionIntro } from "@/components/ui/motion/SectionIntro";
+import { Spotlight } from "@/components/ui/motion/Spotlight";
+import { Parallax } from "@/components/ui/motion/Parallax";
 import { getFeaturedProjects } from "@/data/portfolio";
 import { homepageFaqs } from "@/data/faqs";
 import { faqSchema } from "@/lib/schema";
@@ -90,37 +93,33 @@ export default function HomePage() {
         className="relative isolate overflow-hidden border-b border-line bg-surface/70 py-24 sm:py-32 dark:border-white/10 dark:bg-[#100b17]"
       >
         <Container>
-          <Reveal>
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-              <div className="max-w-3xl">
-                <p className="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-accent dark:text-[#c4b5fd]">
-                  <span
-                    className="h-px w-6 bg-accent dark:bg-[#c4b5fd]"
-                    aria-hidden="true"
-                  />
-                  Selected work
-                </p>
-                <h2 className="mt-5 text-[36px] font-light leading-[1.01] tracking-[-0.045em] text-foreground sm:text-[52px] lg:text-[64px] dark:text-white">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <SectionIntro
+              eyebrow="Selected work"
+              title={
+                <>
                   Proof of thinking,{" "}
                   <span className="italic text-accent dark:text-[#c4b5fd]">
                     clearly labelled.
                   </span>
-                </h2>
-                <p className="mt-5 max-w-xl text-[15px] leading-7 text-muted sm:text-base dark:text-white/60">
-                  A flagship rebuild in development and self-initiated concept
-                  builds. No borrowed logos, no invented results.
-                </p>
-              </div>
+                </>
+              }
+              description="A flagship rebuild in development and self-initiated concept builds. No borrowed logos, no invented results."
+              className="max-w-3xl"
+              titleClassName="text-[36px] leading-[1.01] tracking-[-0.045em] sm:text-[52px] lg:text-[64px]"
+              descriptionClassName="max-w-xl"
+            />
+            <Reveal delay={0.12} className="shrink-0">
               <ButtonLink
                 href="/portfolio"
                 variant="secondary"
-                className="shrink-0 dark:border-white/25 dark:text-white"
+                className="dark:border-white/25 dark:text-white"
               >
                 View all work
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </ButtonLink>
-            </div>
-          </Reveal>
+            </Reveal>
+          </div>
 
           {leadProject ? (
             <Reveal delay={0.05} className="mt-12 lg:mt-16">
@@ -277,16 +276,18 @@ export default function HomePage() {
       {/* Studio */}
       <section className="relative border-b border-line bg-background py-24 sm:py-32 dark:border-white/10 dark:bg-[#0d0910]">
         <Container>
-          <div className="relative isolate overflow-hidden border border-white/10 bg-[#080614] text-white">
+          <div className="relative isolate overflow-clip border border-white/10 bg-[#080614] text-white">
             <div
               aria-hidden="true"
               className="absolute inset-0 -z-10 overflow-hidden"
             >
-              <WaveArt
-                variant="dark"
-                sizes="(min-width: 1280px) 1280px, 100vw"
-                className="object-cover object-[72%_42%] opacity-55 transition-transform duration-[2000ms] ease-out sm:opacity-65"
-              />
+              <Parallax className="absolute inset-0" distance={24}>
+                <WaveArt
+                  variant="dark"
+                  sizes="(min-width: 1280px) 1280px, 100vw"
+                  className="object-cover object-[72%_42%] opacity-55 transition-transform duration-[2000ms] ease-out sm:opacity-65"
+                />
+              </Parallax>
               <div className="absolute inset-0 bg-[linear-gradient(112deg,rgba(8,6,20,0.97)_0%,rgba(8,6,20,0.92)_34%,rgba(8,6,20,0.66)_64%,rgba(8,6,20,0.42)_100%)]" />
               <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#080614] via-[#080614]/55 to-transparent" />
               <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#c4b5fd]/50 to-transparent" />
@@ -344,7 +345,11 @@ export default function HomePage() {
                       delay={index * 0.05}
                       className="h-full bg-[#0a0718]/80 backdrop-blur-sm"
                     >
-                      <div className="group relative flex h-full flex-col overflow-hidden p-6 transition-colors hover:bg-[#0f0b22]/85 sm:p-7">
+                      <Spotlight
+                        className="group flex h-full flex-col overflow-hidden p-6 transition-colors hover:bg-[#0f0b22]/85 sm:p-7"
+                        color="rgba(199, 181, 255, 0.12)"
+                        radius={220}
+                      >
                         <span
                           aria-hidden="true"
                           className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-[#c7b5ff] transition-transform duration-500 group-hover:scale-x-100"
@@ -363,7 +368,7 @@ export default function HomePage() {
                         <p className="relative mt-2.5 text-[13px] leading-6 text-white/55">
                           {item.description}
                         </p>
-                      </div>
+                      </Spotlight>
                     </Reveal>
                   ))}
                 </div>
@@ -393,36 +398,35 @@ export default function HomePage() {
       {/* FAQ */}
       <section
         id="faq"
-        className="relative isolate scroll-mt-32 overflow-hidden border-b border-line bg-background py-24 sm:py-32 dark:border-white/10 dark:bg-[#0d0910]"
+        className="relative isolate scroll-mt-32 overflow-clip border-b border-line bg-background py-24 sm:py-32 dark:border-white/10 dark:bg-[#0d0910]"
       >
         <Container>
           <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
             <div className="lg:sticky lg:top-28 lg:self-start">
-              <p className="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-accent dark:text-[#c4b5fd]">
-                <span
-                  className="h-px w-6 bg-accent dark:bg-[#c4b5fd]"
-                  aria-hidden="true"
-                />
-                Questions
-              </p>
-              <h2 className="mt-5 text-[34px] font-light leading-[1.02] tracking-[-0.045em] text-foreground sm:text-[46px] lg:text-[52px] dark:text-white">
-                Answers before{" "}
-                <span className="italic text-accent dark:text-[#c4b5fd]">
-                  you ask.
-                </span>
-              </h2>
-              <p className="mt-5 max-w-md text-[15px] leading-7 text-muted dark:text-white/60">
-                Straight answers on scope, timing, ownership, and how
-                engagements work. If something is missing, ask directly.
-              </p>
-              <ButtonLink
-                href="/contact"
-                variant="secondary"
-                className="mt-8 dark:border-white/25 dark:text-white"
-              >
-                Ask a question
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </ButtonLink>
+              <SectionIntro
+                eyebrow="Questions"
+                title={
+                  <>
+                    Answers before{" "}
+                    <span className="italic text-accent dark:text-[#c4b5fd]">
+                      you ask.
+                    </span>
+                  </>
+                }
+                description="Straight answers on scope, timing, ownership, and how engagements work. If something is missing, ask directly."
+                titleClassName="text-[34px] leading-[1.02] tracking-[-0.045em] sm:text-[46px] lg:text-[52px]"
+                descriptionClassName="max-w-md"
+              />
+              <Reveal delay={0.1}>
+                <ButtonLink
+                  href="/contact"
+                  variant="secondary"
+                  className="mt-8 dark:border-white/25 dark:text-white"
+                >
+                  Ask a question
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </ButtonLink>
+              </Reveal>
             </div>
 
             <FAQAccordion

@@ -28,7 +28,7 @@ export function FAQSection({
     <section
       id={id}
       className={cn(
-        "relative isolate scroll-mt-32 overflow-hidden border-y border-line bg-background py-20 sm:py-28",
+        "relative isolate scroll-mt-32 overflow-clip border-y border-line bg-background py-20 sm:py-28",
         className,
       )}
     >

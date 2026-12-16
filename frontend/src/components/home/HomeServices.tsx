@@ -4,6 +4,10 @@ import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { WaveArt } from "@/components/ui/WaveArt";
 import { ButtonLink } from "@/components/ui/Button";
+import { Reveal } from "@/components/ui/Reveal";
+import { SectionIntro } from "@/components/ui/motion/SectionIntro";
+import { Stagger, StaggerLink } from "@/components/ui/motion/Stagger";
+import { Spotlight } from "@/components/ui/motion/Spotlight";
 import { services } from "@/data/services";
 import type { Service } from "@/types";
 
@@ -22,7 +26,12 @@ function SupportingPanels() {
   return (
     <div className="flex flex-col gap-5">
       {/* Signature capability — editorial dark panel with wave artwork */}
-      <div className="group relative overflow-hidden border border-white/10 bg-[#0a0716] p-6 text-white sm:p-8">
+      <Spotlight
+        className="group overflow-hidden border border-white/10 bg-[#0a0716] p-6 text-white sm:p-8"
+        color="rgba(167, 139, 250, 0.16)"
+        radius={320}
+        overlayClassName="z-[1]"
+      >
         <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
           <WaveArt
             variant="card"
@@ -33,7 +42,7 @@ function SupportingPanels() {
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#080612] via-[#080612]/55 to-transparent" />
         </div>
 
-        <div className="relative">
+        <div className="relative z-10">
           <div className="flex items-center justify-between gap-4">
             <p className="text-[9px] font-semibold uppercase tracking-[0.24em] text-white/70">
               Signature capability
@@ -78,7 +87,7 @@ function SupportingPanels() {
             />
           </ButtonLink>
         </div>
-      </div>
+      </Spotlight>
 
       <div className="group relative overflow-hidden border border-line bg-surface/65 p-6 transition-colors hover:border-accent/50 sm:p-7 dark:border-white/12 dark:bg-white/[0.025] dark:hover:border-white/25">
         <span
@@ -115,36 +124,29 @@ export function HomeServices() {
   return (
     <section
       id="capabilities"
-      className="relative isolate overflow-hidden border-b border-line bg-background py-24 text-foreground sm:py-32 dark:border-white/10 dark:bg-[#0d0910] dark:text-white"
+      className="relative isolate overflow-clip border-b border-line bg-background py-24 text-foreground sm:py-32 dark:border-white/10 dark:bg-[#0d0910] dark:text-white"
     >
       <Container>
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-20">
-          <div>
-            <p className="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-accent dark:text-[#c4b5fd]">
-              <span
-                className="h-px w-6 bg-accent dark:bg-[#c4b5fd]"
-                aria-hidden="true"
-              />
-              What we do
-            </p>
-            <h2 className="mt-5 text-[50px] font-light leading-[0.94] tracking-[-0.055em] text-foreground sm:text-[70px] lg:text-[88px] dark:text-white">
-              Capabilities
-            </h2>
-          </div>
-          <div className="lg:pb-2">
+          <SectionIntro
+            eyebrow="What we do"
+            title="Capabilities"
+            titleClassName="text-[50px] leading-[0.94] tracking-[-0.055em] sm:text-[70px] lg:text-[88px]"
+          />
+          <Reveal delay={0.12} className="lg:pb-2">
             <p className="max-w-xl text-[15px] leading-7 text-muted sm:text-base dark:text-white/65">
               Capabilities that work as one system. Engagements can start
               anywhere, but the value comes from designing the whole system —
               the story, the interface, the build, and the automation layer — so
               each part makes the others stronger.
             </p>
-          </div>
+          </Reveal>
         </div>
 
         <div className="mt-12 grid items-start gap-10 lg:mt-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
-          <div className="border-t border-line dark:border-white/15">
+          <Stagger className="border-t border-line dark:border-white/15">
             {ordered.map((service, index) => (
-              <Link
+              <StaggerLink
                 key={service.slug}
                 href={`/services/${service.slug}`}
                 className="group relative grid grid-cols-[auto_1fr_auto] items-center gap-4 border-b border-line py-5 pl-1 pr-1 transition-colors hover:bg-surface/70 sm:grid-cols-[auto_auto_1fr_auto] sm:gap-6 sm:py-7 dark:border-white/12 dark:hover:bg-white/[0.04]"
@@ -180,13 +182,13 @@ export function HomeServices() {
                     aria-hidden="true"
                   />
                 </span>
-              </Link>
+              </StaggerLink>
             ))}
-          </div>
+          </Stagger>
 
-          <div className="lg:sticky lg:top-28">
+          <Reveal delay={0.1} className="lg:sticky lg:top-28">
             <SupportingPanels />
-          </div>
+          </Reveal>
         </div>
       </Container>
     </section>

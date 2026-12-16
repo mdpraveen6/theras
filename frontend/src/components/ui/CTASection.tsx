@@ -2,6 +2,9 @@ import { ArrowRight, MessageCircle, Sparkles } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { WaveArt } from "@/components/ui/WaveArt";
+import { SectionIntro } from "@/components/ui/motion/SectionIntro";
+import { Spotlight } from "@/components/ui/motion/Spotlight";
+import { Parallax } from "@/components/ui/motion/Parallax";
 import { site, whatsappMessageHref } from "@/data/site";
 import { cn } from "@/lib/utils";
 
@@ -35,13 +38,18 @@ export function CTASection({
       )}
     >
       <Container>
-        <div
+        <Spotlight
           className={cn(
-            "relative isolate overflow-hidden border",
+            "isolate overflow-hidden border",
             dark
               ? "border-white/10 bg-[#080614] text-white"
               : "border-line bg-surface text-foreground dark:border-white/10 dark:bg-[#120d18]",
           )}
+          color={
+            dark ? "rgba(196, 181, 253, 0.16)" : "rgba(122, 34, 245, 0.06)"
+          }
+          radius={380}
+          overlayClassName="z-[1]"
         >
           <div
             aria-hidden="true"
@@ -49,63 +57,49 @@ export function CTASection({
           >
             {dark ? (
               <>
-                <WaveArt
-                  variant="dark"
-                  sizes="(min-width: 1280px) 1280px, 100vw"
-                  className="object-cover object-[66%_52%] opacity-60"
-                />
+                <Parallax className="absolute inset-0" distance={20}>
+                  <WaveArt
+                    variant="dark"
+                    sizes="(min-width: 1280px) 1280px, 100vw"
+                    className="object-cover object-[66%_52%] opacity-60"
+                  />
+                </Parallax>
                 <div className="absolute inset-0 bg-[linear-gradient(102deg,rgba(7,6,18,0.97)_0%,rgba(7,6,18,0.9)_36%,rgba(7,6,18,0.58)_66%,rgba(7,6,18,0.32)_100%)]" />
                 <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#070612]/85 via-[#070612]/35 to-transparent" />
                 <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#c4b5fd]/50 to-transparent" />
               </>
             ) : (
               <>
-                <WaveArt
-                  variant="hero"
-                  sizes="(min-width: 1280px) 1280px, 100vw"
-                  className="object-cover object-right opacity-80 dark:opacity-20"
-                />
+                <Parallax className="absolute inset-0" distance={20}>
+                  <WaveArt
+                    variant="hero"
+                    sizes="(min-width: 1280px) 1280px, 100vw"
+                    className="object-cover object-right opacity-80 dark:opacity-20"
+                  />
+                </Parallax>
                 <div className="absolute inset-0 bg-[linear-gradient(95deg,var(--surface)_0%,color-mix(in_oklab,var(--surface)_88%,transparent)_38%,transparent_78%)]" />
               </>
             )}
           </div>
 
-          <div className="px-6 py-14 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
+          <div className="relative z-10 px-6 py-14 sm:px-10 sm:py-16 lg:px-16 lg:py-20">
             <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10 xl:grid-cols-[1.3fr_0.7fr] xl:gap-16">
               <div>
-                <p
-                  className={cn(
-                    "flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em]",
-                    dark
-                      ? "text-[#c7b5ff]"
-                      : "text-accent dark:text-[#c4b5fd]",
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "h-px w-6",
-                      dark ? "bg-[#c7b5ff]" : "bg-accent dark:bg-[#c4b5fd]",
-                    )}
-                    aria-hidden="true"
-                  />
-                  {eyebrow}
-                </p>
-                <h2
-                  className={cn(
+                <SectionIntro
+                  eyebrow={eyebrow}
+                  title={title}
+                  description={description}
+                  eyebrowClassName={dark ? "text-[#c7b5ff]" : undefined}
+                  ruleClassName={dark ? "bg-[#c7b5ff]" : undefined}
+                  titleClassName={cn(
                     "mt-6 max-w-3xl text-balance text-[34px] font-light leading-[1.02] tracking-[-0.045em] sm:text-[48px] lg:text-[60px]",
                     dark ? "text-white" : "text-foreground dark:text-white",
                   )}
-                >
-                  {title}
-                </h2>
-                <p
-                  className={cn(
+                  descriptionClassName={cn(
                     "mt-6 max-w-2xl text-[15px] leading-7 sm:text-base",
                     dark ? "text-white/65" : "text-muted dark:text-white/60",
                   )}
-                >
-                  {description}
-                </p>
+                />
 
                 <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
                   <ButtonLink
@@ -208,7 +202,7 @@ export function CTASection({
               </div>
             </div>
           </div>
-        </div>
+        </Spotlight>
       </Container>
     </section>
   );

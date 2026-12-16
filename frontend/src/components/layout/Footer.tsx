@@ -81,7 +81,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-white/65 transition-colors hover:text-white"
+                    className="link-draw text-white/65 transition-colors hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -99,7 +99,7 @@ export function Footer() {
                 <li key={service.slug}>
                   <Link
                     href={`/services/${service.slug}`}
-                    className="text-white/65 transition-colors hover:text-white"
+                    className="link-draw text-white/65 transition-colors hover:text-white"
                   >
                     {service.name}
                   </Link>
@@ -170,7 +170,7 @@ export function Footer() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="transition-colors hover:text-white"
+                className="link-draw transition-colors hover:text-white"
               >
                 {link.label}
               </Link>

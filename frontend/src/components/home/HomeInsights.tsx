@@ -3,6 +3,8 @@ import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { WaveArt } from "@/components/ui/WaveArt";
+import { SectionIntro } from "@/components/ui/motion/SectionIntro";
+import { Stagger, StaggerItem } from "@/components/ui/motion/Stagger";
 import { blogPosts } from "@/data/blog";
 import { formatDate, readingTime } from "@/lib/utils";
 
@@ -29,23 +31,20 @@ export function HomeInsights() {
       <Container>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
-            <p className="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-accent dark:text-[#c4b5fd]">
-              <span
-                className="h-px w-6 bg-accent dark:bg-[#c4b5fd]"
-                aria-hidden="true"
-              />
-              Insights
-            </p>
-            <h2 className="mt-5 text-[34px] font-light leading-[1.02] tracking-[-0.045em] text-foreground sm:text-[48px] lg:text-[58px] dark:text-white">
-              Practical thinking for{" "}
-              <span className="italic text-accent dark:text-[#c4b5fd]">
-                digital decisions.
-              </span>
-            </h2>
-            <p className="mt-5 max-w-xl text-[15px] leading-7 text-muted sm:text-base dark:text-white/60">
-              Short, useful notes on web strategy, AI, and engineering. Articles
-              are clearly labelled while the editorial library is being built.
-            </p>
+            <SectionIntro
+              eyebrow="Insights"
+              title={
+                <>
+                  Practical thinking for{" "}
+                  <span className="italic text-accent dark:text-[#c4b5fd]">
+                    digital decisions.
+                  </span>
+                </>
+              }
+              description="Short, useful notes on web strategy, AI, and engineering. Articles are clearly labelled while the editorial library is being built."
+              titleClassName="text-[34px] leading-[1.02] tracking-[-0.045em] sm:text-[48px] lg:text-[58px]"
+              descriptionClassName="max-w-xl"
+            />
           </div>
           <ButtonLink
             href="/blog"
@@ -57,16 +56,16 @@ export function HomeInsights() {
           </ButtonLink>
         </div>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-3 lg:mt-16">
+        <Stagger className="mt-12 grid gap-5 md:grid-cols-3 lg:mt-16">
           {posts.map((post, index) => {
             const cover = coverStyles[index % coverStyles.length];
 
             return (
-              <Link
-                key={post.slug}
-                href={`/blog/${post.slug}`}
-                className="group flex flex-col overflow-hidden border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent/70 hover:shadow-[0_32px_74px_-50px_rgba(10,8,56,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:border-white/10 dark:bg-[#120d18] dark:hover:shadow-none"
-              >
+              <StaggerItem key={post.slug} className="h-full">
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="group flex h-full flex-col overflow-hidden border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent/70 hover:shadow-[0_32px_74px_-50px_rgba(10,8,56,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:border-white/10 dark:bg-[#120d18] dark:hover:shadow-none"
+                >
                 <div className="relative aspect-[16/11] overflow-hidden bg-[#0b1030]">
                   <WaveArt
                     variant="card"
@@ -135,9 +134,10 @@ export function HomeInsights() {
                   </div>
                 </div>
               </Link>
+              </StaggerItem>
             );
           })}
-        </div>
+        </Stagger>
       </Container>
     </section>
   );
