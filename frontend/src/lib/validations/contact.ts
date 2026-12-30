@@ -8,10 +8,10 @@ export const preferredContactMethods = [
 ] as const;
 
 export const budgetOptions = [
-  "Under $1,000",
-  "$1,000 – $3,000",
-  "$3,000 – $7,000",
-  "$7,000+",
+  "Under ₹1,00,000",
+  "₹1,00,000 – ₹2,50,000",
+  "₹2,50,000 – ₹6,00,000",
+  "₹6,00,000+",
   "Not sure yet",
 ] as const;
 

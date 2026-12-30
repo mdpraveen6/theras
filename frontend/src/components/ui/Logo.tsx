@@ -63,7 +63,7 @@ export function Logo({
       <BrandMark className={markClassName} />
       {showWordmark ? (
         <span className="font-display text-[20px] font-semibold leading-none tracking-[-0.02em]">
-          The <span className="text-accent">RAS</span>
+          The <span className="text-accent-text">RAS</span>
         </span>
       ) : null}
     </span>

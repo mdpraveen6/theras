@@ -89,6 +89,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 <BlogCover
                   category={post.category}
                   title={post.title}
+                  image={post.image}
+                  imageAlt={post.imageAlt}
                   className="min-h-[220px]"
                 />
               </Reveal>
@@ -113,7 +115,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               {post.sample ? (
                 <div className="mt-6 flex gap-3 rounded-xl border border-brand/20 bg-brand-soft/50 p-4">
                   <Info
-                    className="mt-0.5 h-4 w-4 shrink-0 text-brand"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-brand dark:text-accent-text"
                     aria-hidden="true"
                   />
                   <p className="text-xs leading-5 text-foreground/80">
@@ -150,7 +152,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                                 className="flex items-start gap-2.5 text-[15px] leading-6 text-foreground/90"
                               >
                                 <span
-                                  className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"
+                                  className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent-text"
                                   aria-hidden="true"
                                 />
                                 {item}
@@ -177,7 +179,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 </div>
                 <Link
                   href="/blog"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-text hover:underline"
                 >
                   All insights
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -186,7 +188,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
               <div className="mt-8 rounded-2xl border border-line bg-surface/60 p-6">
                 <div className="flex items-start gap-3.5">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-cyan-400 to-violet-500 font-display text-[11px] font-bold text-white">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#7a22f5] to-[#b57dff] font-display text-[11px] font-bold text-white">
                     TR
                   </span>
                   <div>
@@ -215,7 +217,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                         <li key={section.id}>
                           <a
                             href={`#${section.id}`}
-                            className="text-muted transition-colors hover:text-accent"
+                            className="text-muted transition-colors hover:text-accent-text"
                           >
                             {section.heading}
                           </a>
@@ -263,7 +265,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           <Container>
             <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent-text">
                   Keep reading
                 </p>
                 <h2 className="mt-3 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">

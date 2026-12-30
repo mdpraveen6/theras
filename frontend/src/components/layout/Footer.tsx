@@ -4,10 +4,12 @@ import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
 import { Icon } from "@/components/ui/Icon";
 import {
+  emailHref,
   footerCompanyLinks,
   legalLinks,
   site,
   socialLinks,
+  whatsappMessageHref,
 } from "@/data/site";
 import { services } from "@/data/services";
 import { COPYRIGHT_YEAR } from "@/lib/constants";
@@ -17,7 +19,7 @@ export function Footer() {
     <footer className="relative overflow-hidden border-t border-white/10 bg-black text-white/65">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -right-32 -top-40 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(122,34,245,0.16),transparent_66%)] blur-[40px]" />
-        <div className="absolute -bottom-48 -left-32 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(20,184,166,0.08),transparent_68%)] blur-[40px]" />
+        <div className="absolute -bottom-48 -left-32 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(122,34,245,0.10),transparent_68%)] blur-[40px]" />
         <svg
           className="absolute -bottom-24 right-0 h-[24rem] w-[42rem] opacity-70"
           viewBox="0 0 672 384"
@@ -81,7 +83,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="link-draw text-white/65 transition-colors hover:text-white"
+                    className="text-white/65 transition-colors hover:text-white"
                   >
                     {link.label}
                   </Link>
@@ -99,7 +101,7 @@ export function Footer() {
                 <li key={service.slug}>
                   <Link
                     href={`/services/${service.slug}`}
-                    className="link-draw text-white/65 transition-colors hover:text-white"
+                    className="text-white/65 transition-colors hover:text-white"
                   >
                     {service.name}
                   </Link>
@@ -115,11 +117,13 @@ export function Footer() {
             <ul className="mt-5 space-y-4 text-[13px]">
               <li>
                 <a
-                  href={`mailto:${site.email}`}
+                  href={emailHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex items-start gap-3 text-white/65 transition-colors hover:text-white"
                 >
                   <Mail
-                    className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-accent-text"
                     aria-hidden="true"
                   />
                   {site.email}
@@ -127,13 +131,13 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href={site.whatsappUrl}
+                  href={whatsappMessageHref}
                   target="_blank"
                   rel="noreferrer noopener"
                   className="flex items-start gap-3 text-white/65 transition-colors hover:text-white"
                 >
                   <Phone
-                    className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-accent-text"
                     aria-hidden="true"
                   />
                   {site.phoneDisplay}
@@ -141,7 +145,7 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-3 text-white/55">
                 <MapPin
-                  className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-accent-text"
                   aria-hidden="true"
                 />
                 <span>
@@ -153,7 +157,7 @@ export function Footer() {
             </ul>
             <Link
               href="/contact"
-              className="mt-6 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:text-accent"
+              className="mt-6 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:text-accent-text"
             >
               Start a conversation
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -170,7 +174,7 @@ export function Footer() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="link-draw transition-colors hover:text-white"
+                className="transition-colors hover:text-white"
               >
                 {link.label}
               </Link>

@@ -125,18 +125,17 @@ After changing published content, bump `SITE_UPDATED` in `src/lib/constants.ts`.
 
 All variables are public and optional for local development. Copy `.env.example` to `.env.local` to override them. Never put secrets in `NEXT_PUBLIC_*` variables.
 
-| Variable                           | Default                  | Purpose                                                                 |
-| ---------------------------------- | ------------------------ | ----------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`             | `https://www.theras.in`  | Canonical URL for metadata, canonical tags, JSON-LD, sitemap, robots.   |
-| `NEXT_PUBLIC_BOOKING_URL`          | empty                    | Calendar link. While empty, every "Book a call" CTA opens WhatsApp.     |
-| `NEXT_PUBLIC_CONTACT_FORM_ENABLED` | `false`                  | When `true`, the form posts to `/api/contact`. Keep `false` until built.|
+| Variable                          | Default                  | Purpose                                                                |
+| --------------------------------- | ------------------------ | ---------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`            | `https://www.theras.in`  | Canonical URL for metadata, canonical tags, JSON-LD, sitemap, robots.  |
+| `NEXT_PUBLIC_BOOKING_URL`         | empty                    | Calendar link. While empty, every "Book a call" CTA opens WhatsApp.    |
+| `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`| built-in key             | Overrides the Web3Forms access key used by the contact form.           |
 
 ## Contact form behaviour
 
 - **Validation:** Zod schema in `src/lib/validations/contact.ts`. Inline, accessible error messages; focus moves to the first invalid field. Includes a honeypot field for bots.
 - **Prefill:** `/contact?service=ai-chatbots-automation` (slug or exact service name) selects the service. `/contact?package=Growth` pre-fills the message. Values are resolved on the server from `searchParams` and passed into the client form.
-- **Preview mode (`formDeliveryEnabled: false`):** submission is simulated for ~900 ms, then a success panel explicitly says the flow is working but the backend is not connected yet. No data leaves the browser.
-- **Live mode (`formDeliveryEnabled: true`):** the form sends JSON to `POST /api/contact`. That endpoint does not exist yet — build it in the backend phase before flipping the flag.
+- **Delivery:** valid submissions are sent as `FormData` to Web3Forms (`https://api.web3forms.com/submit`) using the access key in `src/data/site.ts` (overridable via `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`). The key is public by design. Success and failure states are shown inline, with the failure state pointing to email/WhatsApp.
 - **Fallback:** the success panel and every booking CTA offer WhatsApp and email, so an enquiry can always reach a real person.
 
 ## Content honesty and placeholders
@@ -196,14 +195,12 @@ Serve the app behind HTTPS. No server-side secrets are needed in this phase. Aft
 
 ## Backend roadmap (next phase — not started)
 
-1. Build `POST /api/contact` with server-side Zod validation, rate limiting, and honeypot checks.
-2. Add transactional email (e.g. Resend, Postmark, SES) with reply-to set to the enquirer.
-3. Optionally persist enquiries (MongoDB or similar) if an admin view is needed.
-4. Add bot protection (Turnstile or reCAPTCHA) if spam appears.
-5. Set `NEXT_PUBLIC_CONTACT_FORM_ENABLED=true` only after delivery is verified end to end.
-6. Add a real booking link to `NEXT_PUBLIC_BOOKING_URL` when a calendar is live.
-7. Add privacy-respecting analytics, with consent where required, and update the privacy policy.
-8. Consider a CMS/admin only if content volume justifies it.
+1. Optionally move enquiry delivery behind a server endpoint with rate limiting and server-side validation.
+2. Optionally persist enquiries (MongoDB or similar) if an admin view is needed.
+3. Enable Web3Forms' built-in CAPTCHA or add Turnstile if spam appears.
+4. Add a real booking link to `NEXT_PUBLIC_BOOKING_URL` when a calendar is live.
+5. Add privacy-respecting analytics, with consent where required, and update the privacy policy.
+6. Consider a CMS/admin only if content volume justifies it.
 
 Do not begin backend work until the frontend is signed off.
 

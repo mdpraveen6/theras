@@ -13,7 +13,7 @@ import { CTASection } from "@/components/ui/CTASectionLegacy";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { services, getService } from "@/data/services";
 import { projects } from "@/data/portfolio";
-import { site } from "@/data/site";
+import { whatsappMessageHref } from "@/data/site";
 import { processSteps } from "@/data/process";
 import {
   breadcrumbSchema,
@@ -98,7 +98,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>
             <ButtonLink
-              href={site.whatsappUrl}
+              href={whatsappMessageHref}
               external
               variant="outline-inverse"
               size="lg"
@@ -108,13 +108,13 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           </>
         }
         aside={
-          <div className="rounded-2xl border border-line bg-background/80 p-5 shadow-[0_24px_60px_-50px_rgba(8,13,26,0.35)] backdrop-blur-md sm:p-6 dark:border-white/10 dark:bg-[#0b0f1d]/75 dark:shadow-none">
+          <div className="rounded-2xl border border-line bg-background/80 p-5 shadow-[0_24px_60px_-50px_rgba(8,13,26,0.35)] backdrop-blur-md sm:p-6 dark:border-line dark:bg-surface/75 dark:shadow-none">
             <div className="flex items-center gap-3">
-              <span className="grid h-11 w-11 place-items-center rounded-xl border border-line bg-background/60 text-accent dark:border-white/10 dark:bg-white/5 dark:text-cyan-300">
+              <span className="grid h-11 w-11 place-items-center rounded-xl border border-line bg-background/60 text-accent-text dark:border-line dark:bg-surface-2/60 dark:text-accent-text">
                 <Icon name={service.icon} className="h-5 w-5" />
               </span>
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted dark:text-slate-400">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted dark:text-white/55">
                   At a glance
                 </p>
                 <p className="text-sm font-medium text-foreground dark:text-white">
@@ -123,31 +123,31 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               </div>
             </div>
             <dl className="mt-5 space-y-4 text-sm">
-              <div className="border-b border-line pb-4 dark:border-white/10">
-                <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted/80 dark:text-slate-500">
+              <div className="border-b border-line pb-4 dark:border-line">
+                <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted/80 dark:text-white/45">
                   Ideal for
                 </dt>
-                <dd className="mt-1.5 leading-6 text-foreground/80 dark:text-slate-300">
+                <dd className="mt-1.5 leading-6 text-foreground/80 dark:text-white/70">
                   {service.idealFor}
                 </dd>
               </div>
-              <div className="border-b border-line pb-4 dark:border-white/10">
-                <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted/80 dark:text-slate-500">
+              <div className="border-b border-line pb-4 dark:border-line">
+                <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted/80 dark:text-white/45">
                   Typical timeline
                 </dt>
-                <dd className="mt-1.5 leading-6 text-foreground/80 dark:text-slate-300">
+                <dd className="mt-1.5 leading-6 text-foreground/80 dark:text-white/70">
                   {service.timeline}
                 </dd>
               </div>
               <div>
-                <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted/80 dark:text-slate-500">
+                <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted/80 dark:text-white/45">
                   Tools
                 </dt>
                 <dd className="mt-2 flex flex-wrap gap-1.5">
                   {service.tech.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-line bg-background/60 px-2 py-1 text-[10px] text-muted dark:border-white/10 dark:bg-white/5 dark:text-slate-300"
+                      className="rounded-md border border-line bg-background/60 px-2 py-1 text-[10px] text-muted dark:border-line dark:bg-surface-2/60 dark:text-white/70"
                     >
                       {tech}
                     </span>
@@ -173,7 +173,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               {service.problems.map((problem, index) => (
                 <Reveal key={problem} delay={index * 0.05}>
                   <div className="flex h-full gap-3 rounded-xl border border-line bg-surface/60 p-4">
-                    <span className="mt-0.5 font-display text-xs font-semibold text-accent">
+                    <span className="mt-0.5 font-display text-xs font-semibold text-accent-text">
                       0{index + 1}
                     </span>
                     <p className="text-sm leading-6 text-foreground/90">
@@ -203,7 +203,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                     className="flex items-start gap-2.5 rounded-lg border border-line bg-background/40 px-3.5 py-3 text-[13px] leading-5 text-foreground/90"
                   >
                     <Check
-                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent"
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-text"
                       aria-hidden="true"
                     />
                     {item}
@@ -221,14 +221,14 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                       key={capability}
                       className="flex items-start gap-2.5 border-b border-line pb-3 text-sm leading-6 text-foreground/90 last:border-0 last:pb-0"
                     >
-                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
+                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent-text" />
                       {capability}
                     </li>
                   ))}
                 </ul>
               </div>
               <div className="mt-4 rounded-2xl border border-brand/20 bg-brand-soft/50 p-6">
-                <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand">
+                <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand dark:text-accent-text">
                   <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                   What you receive
                 </p>
@@ -239,7 +239,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                       className="flex items-start gap-2 text-[13px] leading-5 text-foreground/90"
                     >
                       <Check
-                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand"
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand dark:text-accent-text"
                         aria-hidden="true"
                       />
                       {item}
@@ -265,7 +265,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             {processSteps.slice(0, 4).map((step, index) => (
               <Reveal key={step.number} delay={index * 0.05}>
                 <div className="h-full rounded-2xl border border-line bg-surface/60 p-5">
-                  <span className="font-display text-xs font-semibold tracking-[0.18em] text-accent">
+                  <span className="font-display text-xs font-semibold tracking-[0.18em] text-accent-text">
                     {step.number}
                   </span>
                   <h3 className="mt-3 text-base font-semibold text-foreground">

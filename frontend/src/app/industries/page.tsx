@@ -63,15 +63,15 @@ export default function IndustriesPage() {
           </>
         }
         aside={
-          <div className="rounded-2xl border border-line bg-background/80 p-5 shadow-[0_24px_60px_-50px_rgba(8,13,26,0.35)] backdrop-blur-md sm:p-6 dark:border-white/10 dark:bg-[#0b0f1d]/75 dark:shadow-none">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted dark:text-slate-400">
+          <div className="rounded-2xl border border-line bg-background/80 p-5 shadow-[0_24px_60px_-50px_rgba(8,13,26,0.35)] backdrop-blur-md sm:p-6 dark:border-line dark:bg-surface/75 dark:shadow-none">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted dark:text-white/55">
               One approach
             </p>
             <p className="mt-4 font-display text-lg font-semibold leading-snug text-foreground dark:text-white">
               Understand the buying journey first. Then design the site and the
               automation around it.
             </p>
-            <ul className="mt-5 space-y-2.5 border-t border-line pt-5 text-sm text-muted dark:border-white/10 dark:text-slate-300">
+            <ul className="mt-5 space-y-2.5 border-t border-line pt-5 text-sm text-muted dark:border-line dark:text-white/70">
               {[
                 "Industry-specific questions",
                 "Relevant integrations",
@@ -79,12 +79,12 @@ export default function IndustriesPage() {
                 "No invented case studies",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent dark:text-cyan-300" aria-hidden="true" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" aria-hidden="true" />
                   {item}
                 </li>
               ))}
             </ul>
-            <p className="mt-5 border-t border-line pt-4 text-xs text-muted dark:border-white/10 dark:text-slate-400">
+            <p className="mt-5 border-t border-line pt-4 text-xs text-muted dark:border-line dark:text-white/55">
               {site.location} · {site.availability}
             </p>
           </div>
@@ -109,7 +109,7 @@ export default function IndustriesPage() {
                   className="h-full scroll-mt-32 rounded-2xl border border-line bg-surface/60 p-5 sm:p-6"
                 >
                   <div className="flex items-start gap-3.5">
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-line bg-background/60 text-accent">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-line bg-background/60 text-accent-text">
                       <Icon name={industry.icon} className="h-5 w-5" />
                     </span>
                     <div>
@@ -140,7 +140,7 @@ export default function IndustriesPage() {
                       </ul>
                     </div>
                     <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-accent-text">
                         How we help
                       </p>
                       <ul className="mt-2.5 space-y-2">
@@ -150,7 +150,7 @@ export default function IndustriesPage() {
                             className="flex items-start gap-2 text-[13px] leading-5 text-foreground/90"
                           >
                             <Check
-                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent"
+                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-text"
                               aria-hidden="true"
                             />
                             {solution}
@@ -181,7 +181,7 @@ export default function IndustriesPage() {
                         <Link
                           key={service.slug}
                           href={`/services/${service.slug}`}
-                          className="text-[11px] font-medium text-accent underline-offset-4 hover:underline"
+                          className="text-[11px] font-medium text-accent-text underline-offset-4 hover:underline"
                         >
                           {service.shortName} →
                         </Link>

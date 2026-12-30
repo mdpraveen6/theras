@@ -20,6 +20,7 @@ import { Icon } from "@/components/ui/Icon";
 import type { FAQ } from "@/types";
 import {
   bookingHref,
+  emailHref,
   site,
   whatsappMessageHref,
 } from "@/data/site";
@@ -130,7 +131,7 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
               Chat on WhatsApp
             </ButtonLink>
             <ButtonLink
-              href={`mailto:${site.email}`}
+              href={emailHref}
               variant="outline-inverse"
               size="lg"
             >
@@ -140,23 +141,25 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
           </>
         }
         aside={
-          <div className="rounded-2xl border border-line bg-background/80 p-5 shadow-[0_24px_60px_-50px_rgba(8,13,26,0.35)] backdrop-blur-md sm:p-6 dark:border-white/10 dark:bg-[#0b0f1d]/75 dark:shadow-none">
-            <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted dark:text-slate-400">
-              <Sparkles className="h-3.5 w-3.5 text-accent dark:text-cyan-300" aria-hidden="true" />
+          <div className="rounded-2xl border border-line bg-background/80 p-5 shadow-[0_24px_60px_-50px_rgba(8,13,26,0.35)] backdrop-blur-md sm:p-6 dark:border-line dark:bg-surface/75 dark:shadow-none">
+            <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted dark:text-white/55">
+              <Sparkles className="h-3.5 w-3.5 text-accent-text" aria-hidden="true" />
               Direct lines
             </p>
             <ul className="mt-5 space-y-4 text-sm">
               <li>
                 <a
-                  href={`mailto:${site.email}`}
-                  className="flex items-start gap-3 text-foreground/80 transition-colors hover:text-foreground dark:text-slate-300 dark:hover:text-white"
+                  href={emailHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-3 text-foreground/80 transition-colors hover:text-foreground dark:text-white/70 dark:hover:text-white"
                 >
                   <Mail
-                    className="mt-0.5 h-4 w-4 shrink-0 text-accent dark:text-cyan-300"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-accent-text"
                     aria-hidden="true"
                   />
                   <span>
-                    <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-muted/80 dark:text-slate-500">
+                    <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-muted/80 dark:text-white/45">
                       Email
                     </span>
                     <span className="mt-0.5 block break-all">{site.email}</span>
@@ -165,41 +168,41 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
               </li>
               <li>
                 <a
-                  href={site.whatsappUrl}
+                  href={whatsappMessageHref}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="flex items-start gap-3 text-foreground/80 transition-colors hover:text-foreground dark:text-slate-300 dark:hover:text-white"
+                  className="flex items-start gap-3 text-foreground/80 transition-colors hover:text-foreground dark:text-white/70 dark:hover:text-white"
                 >
                   <MessageCircle
-                    className="mt-0.5 h-4 w-4 shrink-0 text-accent dark:text-cyan-300"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-accent-text"
                     aria-hidden="true"
                   />
                   <span>
-                    <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-muted/80 dark:text-slate-500">
+                    <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-muted/80 dark:text-white/45">
                       WhatsApp &amp; phone
                     </span>
                     <span className="mt-0.5 block">{site.phoneDisplay}</span>
                   </span>
                 </a>
               </li>
-              <li className="flex items-start gap-3 border-t border-line pt-4 text-foreground/80 dark:border-white/10 dark:text-slate-300">
+              <li className="flex items-start gap-3 border-t border-line pt-4 text-foreground/80 dark:border-line dark:text-white/70">
                 <MapPin
-                  className="mt-0.5 h-4 w-4 shrink-0 text-accent dark:text-cyan-300"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-accent-text"
                   aria-hidden="true"
                 />
                 <span>
-                  <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-muted/80 dark:text-slate-500">
+                  <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-muted/80 dark:text-white/45">
                     Based in
                   </span>
                   <span className="mt-0.5 block">{site.location}</span>
-                  <span className="mt-0.5 block text-xs text-muted dark:text-slate-400">
+                  <span className="mt-0.5 block text-xs text-muted dark:text-white/55">
                     {site.availability}
                   </span>
                 </span>
               </li>
             </ul>
-            <p className="mt-5 flex items-center gap-2 border-t border-line pt-4 text-xs text-muted dark:border-white/10 dark:text-slate-400">
-              <Clock3 className="h-3.5 w-3.5 text-accent dark:text-cyan-300" aria-hidden="true" />
+            <p className="mt-5 flex items-center gap-2 border-t border-line pt-4 text-xs text-muted dark:border-line dark:text-white/55">
+              <Clock3 className="h-3.5 w-3.5 text-accent-text" aria-hidden="true" />
               Typical reply within one business day
             </p>
           </div>
@@ -231,7 +234,7 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
             <div className="space-y-4">
               <Reveal delay={0.05}>
                 <div className="rounded-2xl border border-line bg-surface/60 p-5 sm:p-6">
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent-soft text-accent">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent-soft text-accent-text">
                     <CalendarDays className="h-4.5 w-4.5" aria-hidden="true" />
                   </span>
                   <h3 className="mt-4 text-base font-semibold text-foreground">
@@ -261,13 +264,13 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
 
               <Reveal delay={0.1}>
                 <div className="rounded-2xl border border-line bg-surface/60 p-5 sm:p-6">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent-text">
                     What happens next
                   </p>
                   <ol className="mt-4 space-y-4">
                     {nextSteps.map((step, index) => (
                       <li key={step.title} className="flex gap-3">
-                        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line bg-background/60 font-display text-[10px] font-semibold text-accent">
+                        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line bg-background/60 font-display text-[10px] font-semibold text-accent-text">
                           {String(index + 1).padStart(2, "0")}
                         </span>
                         <div>
@@ -286,7 +289,7 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
 
               <Reveal delay={0.15}>
                 <div className="rounded-2xl border border-brand/20 bg-brand-soft/50 p-5 sm:p-6">
-                  <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand">
+                  <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand dark:text-accent-text">
                     <Icon name="shield-check" className="h-3.5 w-3.5" />
                     No pressure
                   </p>
@@ -299,7 +302,7 @@ export default function ContactPage({ searchParams }: PageProps<"/contact">) {
                     We never sell or share your enquiry details. Read the{" "}
                     <a
                       href="/privacy-policy"
-                      className="font-medium text-accent underline-offset-4 hover:underline"
+                      className="font-medium text-accent-text underline-offset-4 hover:underline"
                     >
                       privacy policy
                     </a>

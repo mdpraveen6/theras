@@ -17,7 +17,7 @@ This document records what is verified, what still needs confirmation, and what 
 | --------------------- | ----------------------------------------------------------- | ----------------------------------------- |
 | Business name         | The RAS                                                     | Site-wide                                 |
 | Website               | `https://www.theras.in`                                     | Metadata, schema, sitemap, legal pages    |
-| Email                 | `therasagency@gmail.com`                                    | Header menu, footer, contact, legal pages |
+| Email                 | `rishi@theras.in`                                           | Header menu, footer, contact, legal pages |
 | Phone / WhatsApp      | `+91 96961 54450` (`+919696154450`)                         | Contact page, footer, WhatsApp CTAs       |
 | Location              | Mumbai, India                                               | Contact, about, footer, legal pages       |
 | Founder               | Rishi Mishra                                                | About page, schema, footer                |
@@ -44,7 +44,7 @@ These are written as commitments or positioning. They are not measured results, 
 | **24/7 AI coverage**                                            | Home capability highlights              | True only for deployed AI agents, not every website.               |
 | **100% custom code**                                            | Home capability highlights              | Confirm every engagement meets this bar.                           |
 | **1:1 founder-led**                                             | Home capability highlights              | Accurate while Rishi personally leads every project.               |
-| Budget bands in **USD** (`Under $1,000` … `$7,000+`)            | Contact form (`lib/validations/contact.ts`) | The studio is India-based; confirm USD, or switch to INR/“flexible”. |
+| Budget bands in **INR** (`Under ₹1,00,000` … `₹6,00,000+`)       | Contact form (`lib/validations/contact.ts`) | Confirm the INR bands match how The RAS qualifies budgets.         |
 | Packages **Starter / Growth / Custom** with listed scope         | `src/data/services.ts`                  | Confirm the tiers and inclusions are how The RAS actually sells.   |
 | Service list, including **Maintenance & Support** and **SEO**    | `src/data/services.ts`                  | Confirm all six services are currently offered.                    |
 | “We never sell or share your enquiry details.”                  | Contact page                            | Confirm this matches actual data handling.                         |

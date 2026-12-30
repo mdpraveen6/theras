@@ -10,7 +10,13 @@ export function BlogCard({ post }: { post: BlogPost }) {
       href={`/blog/${post.slug}`}
       className="group card-hover flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface/60 p-2.5"
     >
-      <BlogCover category={post.category} title={post.title} compact />
+      <BlogCover
+        category={post.category}
+        title={post.title}
+        image={post.image}
+        imageAlt={post.imageAlt}
+        compact
+      />
 
       <div className="flex flex-1 flex-col p-4">
         <div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
@@ -31,7 +37,7 @@ export function BlogCard({ post }: { post: BlogPost }) {
           {post.excerpt}
         </p>
 
-        <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-accent">
+        <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-accent-text">
           Read article
           <ArrowUpRight
             className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

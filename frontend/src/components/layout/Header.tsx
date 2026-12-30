@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
@@ -10,12 +10,12 @@ import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { MobileMenu } from "@/components/layout/MobileMenu";
-import { navItems, site } from "@/data/site";
+import { emailHref, navItems, site } from "@/data/site";
 import { services } from "@/data/services";
 import { cn } from "@/lib/utils";
 
-const leftNav = navItems.slice(0, 3);
-const rightNav = navItems.slice(3);
+const leftNav = navItems.slice(0, 4);
+const rightNav = navItems.slice(4);
 
 export function Header() {
   const pathname = usePathname();
@@ -70,6 +70,13 @@ export function Header() {
       ? pathname === "/"
       : pathname === href || pathname.startsWith(`${href}/`);
 
+  function handleNavCtaPointerMove(event: PointerEvent<HTMLAnchorElement>) {
+    const button = event.currentTarget;
+    const rect = button.getBoundingClientRect();
+    button.style.setProperty("--nav-cta-x", `${event.clientX - rect.left}px`);
+    button.style.setProperty("--nav-cta-y", `${event.clientY - rect.top}px`);
+  }
+
   function renderServicesDropdown() {
     return (
       <AnimatePresence>
@@ -100,11 +107,11 @@ export function Header() {
                     onClick={() => setServicesOpen(false)}
                     className="group flex gap-3 bg-surface p-3.5 transition-colors hover:bg-background"
                   >
-                    <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center border border-line text-accent transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-white">
+                    <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center border border-line text-accent-text transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-white">
                       <Icon name={service.icon} className="h-4 w-4" />
                     </span>
                     <span>
-                      <span className="block text-[13px] font-semibold text-foreground transition-colors group-hover:text-accent">
+                      <span className="block text-[13px] font-semibold text-foreground transition-colors group-hover:text-accent-text">
                         {service.name}
                       </span>
                       <span className="mt-0.5 block text-[11px] leading-5 text-muted">
@@ -117,7 +124,7 @@ export function Header() {
               <Link
                 href="/services"
                 onClick={() => setServicesOpen(false)}
-                className="flex items-center justify-between border-t border-line bg-accent px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-accent-hover dark:bg-ink dark:hover:bg-ink-2"
+                className="flex items-center justify-between border-t border-line bg-accent px-4 py-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-accent-hover"
               >
                 View all services
                 <span aria-hidden="true">→</span>
@@ -145,7 +152,7 @@ export function Header() {
           className={cn(
             "relative flex items-center gap-1.5 py-2 text-[11px] font-medium uppercase tracking-[0.1em] text-foreground/75 transition-colors after:absolute after:-bottom-0.5 after:inset-x-0 after:h-px after:bg-accent after:opacity-0 after:transition-opacity hover:text-foreground hover:after:opacity-100",
             isActive("/services") &&
-              "text-accent after:opacity-100 hover:text-accent",
+              "text-accent-text after:opacity-100 hover:text-accent-text",
           )}
         >
           Services
@@ -177,7 +184,7 @@ export function Header() {
     >
       <BrandMark className="h-9 w-9 sm:h-10 sm:w-10" />
       <span className="flex flex-col items-center leading-none">
-        <span className="pl-[0.3em] font-display text-[17px] font-medium uppercase tracking-[0.3em] text-foreground transition-colors group-hover:text-accent sm:text-[19px] dark:text-white dark:group-hover:text-[#c4b5fd]">
+        <span className="pl-[0.3em] font-display text-[17px] font-medium uppercase tracking-[0.3em] text-foreground transition-colors group-hover:text-accent sm:text-[19px] dark:text-white dark:group-hover:text-accent-bright">
           The RAS
         </span>
         <span className="mt-1.5 flex items-center gap-2 text-[7px] font-medium uppercase tracking-[0.32em] text-muted sm:text-[7.5px]">
@@ -202,7 +209,7 @@ export function Header() {
       aria-label="Open menu"
       aria-expanded={mobileOpen}
       aria-controls="mobile-navigation"
-      className="grid h-10 w-10 place-items-center rounded-none border border-line text-foreground transition-colors hover:border-accent hover:text-accent lg:hidden"
+      className="grid h-10 w-10 place-items-center rounded-none border border-line text-foreground transition-colors hover:border-accent-text hover:text-accent-text lg:hidden"
     >
       <svg
         width="18"
@@ -224,10 +231,10 @@ export function Header() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 border-b border-line text-foreground backdrop-blur-xl transition-shadow duration-300 dark:border-white/10",
+          "fixed inset-x-0 top-0 z-50 border-b border-line text-foreground backdrop-blur-xl transition-shadow duration-300 dark:border-line",
           scrolled
-            ? "bg-surface/92 shadow-[0_18px_40px_-32px_rgba(10,8,56,0.45)] dark:bg-[#0d0910]/92"
-            : "bg-surface/78 dark:bg-[#0d0910]/70",
+            ? "bg-surface/92 shadow-[0_18px_40px_-32px_rgba(10,8,56,0.45)] dark:bg-background/92"
+            : "bg-surface/78 dark:bg-background/70",
         )}
       >
         {/* Thin editorial utility strip */}
@@ -244,7 +251,9 @@ export function Header() {
             </span>
             <div className="flex items-center gap-5">
               <a
-                href={`mailto:${site.email}`}
+                href={emailHref}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="normal-case tracking-[0.08em] text-white/75 transition-colors hover:text-white"
               >
                 {site.email}
@@ -288,7 +297,9 @@ export function Header() {
           </div>
 
           {/* Centered typographic lockup with brand mark */}
-          <div className="justify-self-center">{wordmark}</div>
+          <div className="justify-self-center lg:-translate-x-8 xl:-translate-x-12">
+            {wordmark}
+          </div>
 
           {/* Right cluster */}
           <div className="flex items-center justify-end gap-6">
@@ -314,10 +325,17 @@ export function Header() {
               <ButtonLink
                 href="/contact"
                 size="sm"
+                onPointerMove={handleNavCtaPointerMove}
                 className="btn-cut-sm hidden h-10 px-5 text-[10px] tracking-[0.16em] xl:inline-flex"
               >
                 Start a project
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <span
+                  aria-hidden="true"
+                  className="relative block h-3.5 w-3.5 overflow-hidden"
+                >
+                  <ArrowUpRight className="absolute inset-0 h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-full group-hover:-translate-y-full" />
+                  <ArrowUpRight className="absolute inset-0 h-3.5 w-3.5 -translate-x-full translate-y-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-hover:translate-y-0" />
+                </span>
               </ButtonLink>
             </div>
 

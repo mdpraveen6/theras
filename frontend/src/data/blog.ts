@@ -1,5 +1,11 @@
 import type { BlogPost } from "@/types";
 
+/**
+ * Article cover imagery via Unsplash (free Unsplash License):
+ * - AI automation: photo-1677442136019-21780ecad995
+ * - Web strategy: photo-1547658719-da2b51169166
+ * - Engineering: photo-1555066931-4365d14bab8c
+ */
 export const blogPosts: BlogPost[] = [
   {
     slug: "how-ai-automation-helps-small-businesses",
@@ -11,6 +17,9 @@ export const blogPosts: BlogPost[] = [
     author: "The RAS Editorial",
     sample: true,
     featured: true,
+    image: "/images/insights/ai-automation.webp",
+    imageAlt:
+      "Abstract blue AI lettering surrounded by glowing neural connections",
     sections: [
       {
         id: "the-real-cost-of-slow-follow-up",
@@ -64,6 +73,9 @@ export const blogPosts: BlogPost[] = [
     author: "The RAS Editorial",
     sample: true,
     featured: false,
+    image: "/images/insights/web-strategy.webp",
+    imageAlt:
+      "Desktop monitor, tablet and phone showing a responsive website design in progress",
     sections: [
       {
         id: "one-job-per-page",
@@ -109,6 +121,9 @@ export const blogPosts: BlogPost[] = [
     author: "The RAS Editorial",
     sample: true,
     featured: false,
+    image: "/images/insights/engineering.webp",
+    imageAlt:
+      "Laptop screen showing source code in a dark code editor",
     sections: [
       {
         id: "when-off-the-shelf-wins",

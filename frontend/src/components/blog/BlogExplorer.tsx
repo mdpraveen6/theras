@@ -98,7 +98,7 @@ export function BlogExplorer() {
               setQuery("");
               setCategory("All");
             }}
-            className="mt-4 text-sm font-medium text-accent hover:underline"
+            className="mt-4 text-sm font-medium text-accent-text hover:underline"
           >
             Clear filters
           </button>

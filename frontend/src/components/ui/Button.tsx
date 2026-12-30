@@ -1,5 +1,10 @@
 import Link from "next/link";
-import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import {
+  Children,
+  isValidElement,
+  type ComponentPropsWithoutRef,
+  type ReactNode,
+} from "react";
 import { cn } from "@/lib/utils";
 
 type Variant =
@@ -11,21 +16,56 @@ type Variant =
   | "outline-inverse";
 type Size = "sm" | "md" | "lg";
 
+/**
+ * Label-driven hover effects: the same CTA label always gets the same hover
+ * motion, and different labels get distinct premium treatments.
+ */
+const hoverEffects: Record<string, string> = {
+  "Start a project": "nav-cta",
+  "Start a conversation": "cta-sheen",
+  "Explore our work": "cta-ghost",
+  "Explore AI automation": "fx-aurora-bloom",
+  "View all work": "fx-frame-corners",
+  "More about The RAS": "fx-tide",
+  "Explore industries": "fx-orbit-arrow",
+  "The full nine-step process": "fx-steps",
+  "All insights": "fx-highlight",
+  "Ask a question": "fx-ripple",
+  "Talk on WhatsApp": "fx-ping",
+};
+
+function labelText(children: ReactNode): string {
+  let text = "";
+  Children.forEach(children, (child) => {
+    if (typeof child === "string" || typeof child === "number") {
+      text += ` ${child}`;
+    } else if (isValidElement<{ children?: ReactNode }>(child)) {
+      if (child.type === "svg") return;
+      text += ` ${labelText(child.props.children)}`;
+    }
+  });
+  return text.replace(/\s+/g, " ").trim();
+}
+
+function hoverEffectFor(children: ReactNode): string {
+  return hoverEffects[labelText(children)] ?? "";
+}
+
 const base =
-  "group relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-none border border-transparent text-[11px] font-semibold uppercase leading-none tracking-[0.14em] transition-[background-color,color,border-color,box-shadow,transform] duration-200 active:scale-[0.985] disabled:pointer-events-none disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  "group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none border border-transparent text-[11px] font-semibold uppercase leading-none tracking-[0.14em] transition-colors duration-200 disabled:pointer-events-none disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 const variants: Record<Variant, string> = {
   primary:
-    "btn-sheen bg-accent text-white hover:bg-accent-hover dark:text-[#1c0710]",
+    "bg-accent text-accent-foreground hover:bg-accent-hover",
   secondary:
-    "border-foreground/25 bg-transparent text-foreground hover:border-accent hover:text-accent",
-  ghost: "text-foreground hover:text-accent",
+    "border-foreground/25 bg-transparent text-foreground hover:border-accent-text hover:text-accent-text",
+  ghost: "text-foreground hover:text-accent-text",
   whatsapp:
-    "btn-sheen bg-[#25D366] text-[#062b16] hover:bg-[#1ebe5a]",
+    "bg-[#25D366] text-[#062b16] hover:bg-[#1ebe5a]",
   inverse:
-    "btn-sheen-dark bg-white text-ink hover:bg-cream",
+    "bg-white text-ink hover:bg-cream",
   "outline-inverse":
-    "border-foreground/30 bg-transparent text-foreground hover:border-accent hover:text-accent dark:border-white/50 dark:text-white dark:hover:border-white dark:hover:bg-white dark:hover:text-ink",
+    "border-foreground/30 bg-transparent text-foreground hover:border-accent-text hover:text-accent-text dark:border-white/50 dark:text-white dark:hover:border-white dark:hover:bg-white dark:hover:text-ink",
 };
 
 const sizes: Record<Size, string> = {
@@ -33,6 +73,11 @@ const sizes: Record<Size, string> = {
   md: "h-11 px-5",
   lg: "h-[52px] px-6 text-[11px] sm:px-7 sm:text-[12px]",
 };
+
+function chamfer(variant: Variant, size: Size) {
+  if (variant !== "primary" && variant !== "inverse") return "";
+  return size === "sm" ? "btn-cut-sm" : "btn-cut";
+}
 
 type ButtonBaseProps = {
   variant?: Variant;
@@ -55,7 +100,14 @@ export function ButtonLink({
   children,
   ...rest
 }: ButtonLinkProps) {
-  const classes = cn(base, variants[variant], sizes[size], className);
+  const classes = cn(
+    base,
+    variants[variant],
+    chamfer(variant, size),
+    sizes[size],
+    hoverEffectFor(children),
+    className,
+  );
 
   if (external || href.startsWith("http") || href.startsWith("mailto")) {
     return (
@@ -93,7 +145,14 @@ export function Button({
   return (
     <button
       type={type}
-      className={cn(base, variants[variant], sizes[size], className)}
+      className={cn(
+        base,
+        variants[variant],
+        chamfer(variant, size),
+        sizes[size],
+        hoverEffectFor(children),
+        className,
+      )}
       data-variant={variant}
       {...rest}
     >

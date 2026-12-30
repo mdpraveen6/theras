@@ -67,7 +67,12 @@ export type ProjectCategory =
   | "E-commerce"
   | "Web Apps";
 
-export type ProjectVisual = "agency" | "commerce" | "clinic" | "saas";
+export type ProjectVisual =
+  | "agency"
+  | "commerce"
+  | "clinic"
+  | "saas"
+  | "restaurant";
 
 export type Project = {
   slug: string;
@@ -77,6 +82,11 @@ export type Project = {
   status: string;
   year: string;
   visual: ProjectVisual;
+  /** Optional real screenshot; falls back to the drawn visual when omitted. */
+  image?: string;
+  imageAlt?: string;
+  /** Live deployment, when the project is available to open right now. */
+  liveUrl?: string;
   tagline: string;
   summary: string;
   description: string;
@@ -94,6 +104,9 @@ export type Industry = {
   name: string;
   icon: IconName;
   summary: string;
+  image: string;
+  imageAlt: string;
+  imagePosition?: string;
   challenges: string[];
   solutions: string[];
   services: string[];
@@ -124,6 +137,8 @@ export type BlogPost = {
   author: string;
   sample: boolean;
   featured: boolean;
+  image: string;
+  imageAlt: string;
   sections: BlogSection[];
 };
 

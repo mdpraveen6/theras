@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage, type LegalSection } from "@/components/legal/LegalPage";
-import { site } from "@/data/site";
+import { emailHref, site, whatsappMessageHref } from "@/data/site";
 import { SITE_UPDATED } from "@/lib/constants";
 import { formatDate } from "@/lib/utils";
 import { buildMetadata } from "@/lib/seo";
@@ -106,7 +106,13 @@ const sections: LegalSection[] = [
           While this website is in preview, the contact form is a front-end
           demonstration and submissions may not reach us. For a reliable reply,
           email{" "}
-          <a href={`mailto:${site.email}`}>{site.email}</a> or message us on
+          <a
+              href={emailHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {site.email}
+            </a> or message us on
           WhatsApp.
         </p>
         <p>
@@ -268,12 +274,18 @@ const sections: LegalSection[] = [
         <p>Questions about these terms can be sent to:</p>
         <ul>
           <li>
-            Email: <a href={`mailto:${site.email}`}>{site.email}</a>
+            Email: <a
+              href={emailHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {site.email}
+            </a>
           </li>
           <li>
             WhatsApp / phone:{" "}
             <a
-              href={site.whatsappUrl}
+              href={whatsappMessageHref}
               target="_blank"
               rel="noreferrer noopener"
             >

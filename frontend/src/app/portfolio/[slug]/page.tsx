@@ -92,6 +92,19 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               Start a similar project
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>
+            {project.liveUrl ? (
+              <ButtonLink
+                href={project.liveUrl}
+                external
+                variant="outline-inverse"
+                size="lg"
+              >
+                {project.status === "Live demo"
+                  ? "Open live demo"
+                  : "Open live site"}
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </ButtonLink>
+            ) : null}
             <ButtonLink
               href="/portfolio"
               variant="outline-inverse"
@@ -102,32 +115,32 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </>
         }
         aside={
-          <div className="rounded-2xl border border-line bg-background/80 p-5 shadow-[0_24px_60px_-50px_rgba(8,13,26,0.35)] backdrop-blur-md sm:p-6 dark:border-white/10 dark:bg-[#0b0f1d]/75 dark:shadow-none">
+          <div className="rounded-2xl border border-line bg-background/80 p-5 shadow-[0_24px_60px_-50px_rgba(8,13,26,0.35)] backdrop-blur-md sm:p-6 dark:border-line dark:bg-surface/75 dark:shadow-none">
             <div className="flex flex-wrap items-center gap-2">
               <Badge tone={project.type === "Concept" ? "neutral" : "accent"}>
                 {project.type === "Concept" ? "Concept build" : "In-house build"}
               </Badge>
-              <span className="text-[10px] uppercase tracking-[0.16em] text-muted dark:text-slate-400">
+              <span className="text-[10px] uppercase tracking-[0.16em] text-muted dark:text-white/55">
                 {project.status}
               </span>
             </div>
             <dl className="mt-5 space-y-4 text-sm">
-              <div className="flex items-center justify-between gap-4 border-b border-line pb-3.5 dark:border-white/10">
-                <dt className="text-muted dark:text-slate-400">Category</dt>
+              <div className="flex items-center justify-between gap-4 border-b border-line pb-3.5 dark:border-line">
+                <dt className="text-muted dark:text-white/55">Category</dt>
                 <dd className="font-medium text-foreground dark:text-white">{project.category}</dd>
               </div>
-              <div className="flex items-center justify-between gap-4 border-b border-line pb-3.5 dark:border-white/10">
-                <dt className="text-muted dark:text-slate-400">Year</dt>
+              <div className="flex items-center justify-between gap-4 border-b border-line pb-3.5 dark:border-line">
+                <dt className="text-muted dark:text-white/55">Year</dt>
                 <dd className="font-medium text-foreground dark:text-white">{project.year}</dd>
               </div>
-              <div className="border-b border-line pb-3.5 dark:border-white/10">
-                <dt className="text-muted dark:text-slate-400">Services</dt>
+              <div className="border-b border-line pb-3.5 dark:border-line">
+                <dt className="text-muted dark:text-white/55">Services</dt>
                 <dd className="mt-2 flex flex-wrap gap-1.5">
                   {projectServices.map((service) => (
                     <Link
                       key={service.slug}
                       href={`/services/${service.slug}`}
-                      className="rounded-md border border-line bg-background/60 px-2 py-1 text-[10px] text-muted transition-colors hover:border-accent/40 hover:text-foreground dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-cyan-300/40 dark:hover:text-white"
+                      className="rounded-md border border-line bg-background/60 px-2 py-1 text-[10px] text-muted transition-colors hover:border-accent/40 hover:text-foreground dark:border-line dark:bg-surface-2/60 dark:text-white/70 dark:hover:border-accent-text/40 dark:hover:text-white"
                     >
                       {service.shortName}
                     </Link>
@@ -135,12 +148,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 </dd>
               </div>
               <div>
-                <dt className="text-muted dark:text-slate-400">Stack</dt>
+                <dt className="text-muted dark:text-white/55">Stack</dt>
                 <dd className="mt-2 flex flex-wrap gap-1.5">
                   {project.tech.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-line bg-background/60 px-2 py-1 text-[10px] text-muted dark:border-white/10 dark:bg-white/5 dark:text-slate-300"
+                      className="rounded-md border border-line bg-background/60 px-2 py-1 text-[10px] text-muted dark:border-line dark:bg-surface-2/60 dark:text-white/70"
                     >
                       {tech}
                     </span>
@@ -163,7 +176,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               />
               {project.type === "Concept" ? (
                 <div className="mt-6 flex gap-3 rounded-xl border border-brand/20 bg-brand-soft/60 p-4">
-                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-brand dark:text-accent-text" aria-hidden="true" />
                   <p className="text-xs leading-5 text-foreground/80">
                     This is a self-initiated concept build, not a paid client
                     engagement. It demonstrates our design and engineering
@@ -175,7 +188,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
             <Reveal delay={0.06}>
               <div className="rounded-2xl border border-line bg-surface/60 p-6">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent-text">
                   The challenge
                 </p>
                 <p className="mt-3 text-sm leading-7 text-muted">
@@ -191,13 +204,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <Container>
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
             <Reveal>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent-text">
                 The approach
               </p>
               <ol className="mt-5 space-y-4">
                 {project.approach.map((item, index) => (
                   <li key={item} className="flex gap-3.5">
-                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line bg-background/60 font-display text-[10px] font-semibold text-accent">
+                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line bg-background/60 font-display text-[10px] font-semibold text-accent-text">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <p className="pt-0.5 text-sm leading-6 text-foreground/90">
@@ -209,7 +222,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </Reveal>
 
             <Reveal delay={0.06}>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent-text">
                 The build
               </p>
               <ul className="mt-5 space-y-3">
@@ -219,7 +232,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     className="flex gap-3 border-b border-line pb-3 text-sm leading-6 text-foreground/90 last:border-0 last:pb-0"
                   >
                     <Check
-                      className="mt-1 h-3.5 w-3.5 shrink-0 text-accent"
+                      className="mt-1 h-3.5 w-3.5 shrink-0 text-accent-text"
                       aria-hidden="true"
                     />
                     {item}
@@ -231,7 +244,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
           <Reveal delay={0.1}>
             <div className="mt-12 rounded-2xl border border-line bg-background/40 p-6 sm:p-8">
-              <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
+              <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-accent-text">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 {project.type === "Concept" ? "What it demonstrates" : "What's inside"}
               </p>
@@ -242,7 +255,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     className="flex items-start gap-2.5 rounded-xl border border-line bg-surface/50 px-4 py-3 text-[13px] leading-5 text-foreground/90"
                   >
                     <Check
-                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent"
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-text"
                       aria-hidden="true"
                     />
                     {item}

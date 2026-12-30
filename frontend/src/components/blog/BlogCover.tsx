@@ -1,69 +1,62 @@
-import { WaveArt } from "@/components/ui/WaveArt";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-const coverMap: Record<string, { position: string; tint: string }> = {
-  "AI Automation": {
-    position: "object-[22%_36%]",
-    tint: "bg-[#0e7490]/35",
-  },
-  "Web Strategy": {
-    position: "object-[80%_30%]",
-    tint: "bg-[#6d28d9]/35",
-  },
-  Engineering: {
-    position: "object-[48%_74%]",
-    tint: "bg-[#1d4ed8]/35",
-  },
+const coverPositions: Record<string, string> = {
+  "AI Automation": "50% 50%",
+  "Web Strategy": "56% 38%",
+  Engineering: "50% 50%",
 };
 
-const fallbackCover = {
-  position: "object-[32%_50%]",
-  tint: "bg-[#6d28d9]/30",
-};
+const fallbackPosition = "50% 50%";
 
 export function BlogCover({
   category,
   title,
+  image,
+  imageAlt,
   className,
   compact = false,
 }: {
   category: string;
   title: string;
+  image: string;
+  imageAlt: string;
   className?: string;
   compact?: boolean;
 }) {
-  const cover = coverMap[category] ?? fallbackCover;
+  const position = coverPositions[category] ?? fallbackPosition;
 
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-2xl border border-line bg-[#0b1030] dark:border-white/10",
+        "relative overflow-hidden rounded-2xl border border-line bg-[#0b1030] dark:border-line",
         compact ? "aspect-[16/9]" : "aspect-[16/10]",
         className,
       )}
     >
-      <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
-        <WaveArt
-          variant="card"
-          sizes="(min-width: 1024px) 560px, 100vw"
-          className={cn(cover.position, "opacity-95")}
-        />
-        <div
-          className={cn(
-            "absolute inset-0 mix-blend-soft-light",
-            cover.tint,
-          )}
-        />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,9,30,0.2)_0%,rgba(7,9,30,0.12)_38%,rgba(7,9,30,0.76)_100%)]" />
-        <div className="absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-cyan-200/60 to-transparent" />
-      </div>
+      <Image
+        src={image}
+        alt={imageAlt}
+        fill
+        sizes="(min-width: 1024px) 560px, 100vw"
+        style={{ objectPosition: position }}
+        className="object-cover"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,9,30,0.46)_0%,rgba(7,9,30,0.08)_34%,rgba(7,9,30,0.14)_54%,rgba(7,9,30,0.86)_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-cyan-200/60 to-transparent"
+      />
 
       <div className="relative flex h-full flex-col justify-between p-5">
         <div className="flex items-center justify-between gap-3">
-          <span className="rounded-full border border-white/25 bg-white/10 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-md">
+          <span className="rounded-full border border-white/25 bg-[#0a0824]/45 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-md">
             {category}
           </span>
-          <span className="font-display text-[9px] font-semibold uppercase tracking-[0.18em] text-white/65">
+          <span className="font-display text-[9px] font-semibold uppercase tracking-[0.18em] text-white/70">
             The RAS · Insights
           </span>
         </div>
@@ -79,7 +72,7 @@ export function BlogCover({
           </div>
           <p
             className={cn(
-              "max-w-[92%] text-balance font-display font-normal leading-snug text-white",
+              "max-w-[92%] text-balance font-display font-normal leading-snug text-white [text-shadow:0_1px_18px_rgba(7,9,30,0.45)]",
               compact ? "text-sm" : "text-lg sm:text-xl",
             )}
           >

@@ -15,13 +15,13 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Portfolio",
   description:
-    "Explore The RAS portfolio: a flagship website rebuild and clearly labelled concept builds across AI, e-commerce, and web applications.",
+    "Explore The RAS portfolio: a flagship website rebuild, live project builds, and clearly labelled concept builds across AI, healthcare, restaurants, and web applications.",
   path: "/portfolio",
   keywords: [
     "The RAS portfolio",
     "AI website examples",
     "web design case studies",
-    "e-commerce concept",
+    "live website examples",
     "web application showcase",
   ],
 });
@@ -60,7 +60,7 @@ export default function PortfolioPage() {
             <span className="text-gradient">how we think.</span>
           </>
         }
-        description="A flagship in-house rebuild and a set of concept builds exploring AI, commerce, and product interfaces. Every item is labelled honestly."
+        description="A flagship in-house rebuild, a live clinic website, and concept builds exploring AI, restaurants, and operational web apps. Every item is labelled honestly."
         breadcrumbs={crumbs}
         actions={
           <>
@@ -78,18 +78,19 @@ export default function PortfolioPage() {
           </>
         }
         aside={
-          <div className="rounded-2xl border border-line bg-background/80 p-5 shadow-[0_24px_60px_-50px_rgba(8,13,26,0.35)] backdrop-blur-md sm:p-6 dark:border-white/10 dark:bg-[#0b0f1d]/75 dark:shadow-none">
-            <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted dark:text-slate-400">
-              <Sparkles className="h-3.5 w-3.5 text-accent dark:text-cyan-300" aria-hidden="true" />
+          <div className="rounded-2xl border border-line bg-background/80 p-5 shadow-[0_24px_60px_-50px_rgba(8,13,26,0.35)] backdrop-blur-md sm:p-6 dark:border-line dark:bg-surface/75 dark:shadow-none">
+            <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted dark:text-white/55">
+              <Sparkles className="h-3.5 w-3.5 text-accent-text" aria-hidden="true" />
               What you will find
             </p>
-            <ul className="mt-5 space-y-3 text-sm leading-6 text-muted dark:text-slate-300">
-              <li className="border-b border-line pb-3 dark:border-white/10">
-                <span className="font-medium text-foreground dark:text-white">1 flagship build</span>
+            <ul className="mt-5 space-y-3 text-sm leading-6 text-muted dark:text-white/70">
+              <li className="border-b border-line pb-3 dark:border-line">
+                <span className="font-medium text-foreground dark:text-white">2 in-house builds</span>
                 <br />
-                Our own site, rebuilt with the stack and standards we propose.
+                Our own flagship site plus a live clinic website, built with the
+                stack and standards we propose.
               </li>
-              <li className="border-b border-line pb-3 dark:border-white/10">
+              <li className="border-b border-line pb-3 dark:border-line">
                 <span className="font-medium text-foreground dark:text-white">3 concept builds</span>
                 <br />
                 Self-initiated demonstrations, clearly marked as concepts.
@@ -100,7 +101,7 @@ export default function PortfolioPage() {
                 We do not publish fake metrics or client names.
               </li>
             </ul>
-            <p className="mt-5 border-t border-line pt-4 text-xs text-muted dark:border-white/10 dark:text-slate-400">
+            <p className="mt-5 border-t border-line pt-4 text-xs text-muted dark:border-line dark:text-white/55">
               {site.location} · {site.availability}
             </p>
           </div>

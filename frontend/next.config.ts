@@ -12,6 +12,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    return [
+      {
+        source: "/portfolio/aurora-commerce",
+        destination: "/portfolio/ai-restaurant-manager",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

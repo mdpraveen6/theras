@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Loader2, Mail, MessageCircle, Send } from "lucide-react";
 import { services } from "@/data/services";
-import { site, whatsappMessageHref } from "@/data/site";
+import { emailHref, site, whatsappMessageHref } from "@/data/site";
 import {
   budgetOptions,
   contactSchema,
@@ -126,27 +126,42 @@ export function ContactForm({
     try {
       setSubmitting(true);
 
-      if (site.formDeliveryEnabled) {
-        const response = await fetch("/api/contact", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(result.data),
-        });
+      const data = result.data;
+      const formData = new FormData();
+      formData.append("access_key", site.web3formsAccessKey);
+      formData.append("subject", `New enquiry from ${data.name} — ${data.service}`);
+      formData.append("from_name", "The RAS website");
+      formData.append("name", data.name);
+      formData.append("email", data.email);
+      formData.append("phone", data.phone || "Not provided");
+      formData.append("company", data.company || "Not provided");
+      formData.append("service", data.service);
+      formData.append("budget", data.budget);
+      formData.append("preferred", data.preferred);
+      formData.append("message", data.message);
+      formData.append("consent", data.consent ? "Yes" : "No");
 
-        if (!response.ok) {
-          throw new Error("The enquiry could not be sent. Please try again.");
-        }
-      } else {
-        // Frontend preview mode until the backend endpoint is connected.
-        await new Promise((resolve) => setTimeout(resolve, 900));
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
+      const payload = (await response.json().catch(() => null)) as {
+        success?: boolean;
+        message?: string;
+      } | null;
+
+      if (!response.ok || !payload?.success) {
+        throw new Error(
+          `The enquiry could not be sent. Please try again or email us directly at ${site.email}.`,
+        );
       }
 
       setSuccess(true);
     } catch (error) {
       setFailure(
-        error instanceof Error
+        error instanceof Error && error.message
           ? error.message
-          : "Something went wrong. Please try again or email us directly.",
+          : `Something went wrong. Please try again or email us directly at ${site.email}.`,
       );
     } finally {
       setSubmitting(false);
@@ -164,26 +179,27 @@ export function ContactForm({
           <Check className="h-6 w-6" aria-hidden="true" />
         </span>
         <h2 className="mt-5 text-2xl font-bold tracking-tight text-foreground">
-          Thank you — your enquiry is ready.
+          Thank you — your enquiry has been sent.
         </h2>
         <p className="mt-3 text-sm leading-7 text-muted">
-          {site.formDeliveryEnabled
-            ? "We have received your details and will reply as soon as possible, usually within one business day."
-            : "This frontend preview confirms the form flow is working. Once the backend endpoint is connected, your enquiry will reach our team directly."}
+          We have received your details and will reply as soon as possible,
+          usually within one business day.
         </p>
         <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
           <a
             href={whatsappMessageHref}
             target="_blank"
             rel="noreferrer noopener"
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 text-sm font-semibold text-[#062b16]"
+            className="btn-cut-sm inline-flex h-11 items-center justify-center gap-2 bg-[#25D366] px-5 text-[11px] font-semibold uppercase leading-none tracking-[0.14em] text-[#062b16] transition-colors hover:bg-[#1ebe5a]"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             Continue on WhatsApp
           </a>
           <a
-            href={`mailto:${site.email}`}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-line bg-surface px-5 text-sm font-medium text-foreground"
+            href={emailHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-cut-sm inline-flex h-11 items-center justify-center gap-2 border border-foreground/25 bg-transparent px-5 text-[11px] font-semibold uppercase leading-none tracking-[0.14em] text-foreground transition-colors hover:border-accent-text hover:text-accent-text"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
             Email us directly
@@ -195,7 +211,7 @@ export function ContactForm({
               setErrors({});
               setSuccess(false);
             }}
-            className="inline-flex h-11 items-center justify-center rounded-full px-4 text-sm font-medium text-muted hover:text-foreground"
+            className="inline-flex h-11 items-center justify-center px-4 text-[11px] font-semibold uppercase leading-none tracking-[0.14em] text-muted transition-colors hover:text-accent-text"
           >
             Send another enquiry
           </button>
@@ -214,7 +230,7 @@ export function ContactForm({
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className={labelClass}>
-            Full name <span className="text-accent">*</span>
+            Full name <span className="text-accent-text">*</span>
           </label>
           <input
             id="name"
@@ -234,7 +250,7 @@ export function ContactForm({
 
         <div>
           <label htmlFor="email" className={labelClass}>
-            Business email <span className="text-accent">*</span>
+            Business email <span className="text-accent-text">*</span>
           </label>
           <input
             id="email"
@@ -292,7 +308,7 @@ export function ContactForm({
 
         <div>
           <label htmlFor="service" className={labelClass}>
-            Service required <span className="text-accent">*</span>
+            Service required <span className="text-accent-text">*</span>
           </label>
           <select
             id="service"
@@ -317,7 +333,7 @@ export function ContactForm({
 
         <div>
           <label htmlFor="budget" className={labelClass}>
-            Budget range <span className="text-accent">*</span>
+            Budget range <span className="text-accent-text">*</span>
           </label>
           <select
             id="budget"
@@ -341,7 +357,7 @@ export function ContactForm({
 
         <div className="sm:col-span-2">
           <label htmlFor="message" className={labelClass}>
-            Project details <span className="text-accent">*</span>
+            Project details <span className="text-accent-text">*</span>
           </label>
           <textarea
             id="message"
@@ -412,7 +428,7 @@ export function ContactForm({
               enquiry, as described in the{" "}
               <Link
                 href="/privacy-policy"
-                className="font-medium text-accent underline-offset-4 hover:underline"
+                className="font-medium text-accent-text underline-offset-4 hover:underline"
               >
                 privacy policy
               </Link>
@@ -439,7 +455,7 @@ export function ContactForm({
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand px-6 text-sm font-semibold text-white shadow-[0_12px_35px_-12px_var(--glow)] transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-70"
+          className="btn-cut inline-flex h-12 items-center justify-center gap-2 bg-accent px-6 text-[11px] font-semibold uppercase leading-none tracking-[0.14em] text-accent-foreground transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-70"
         >
           {submitting ? (
             <>
@@ -455,13 +471,6 @@ export function ContactForm({
         </button>
       </div>
 
-      {!site.formDeliveryEnabled ? (
-        <p className="mt-4 rounded-lg border border-amber-500/20 bg-amber-500/[0.06] px-3 py-2 text-[11px] leading-4 text-amber-700 dark:text-amber-300">
-          Frontend preview: submissions are simulated until the backend contact
-          endpoint is connected. The form validation and states are fully built.
-        </p>
-      ) : null}
-
       <input
         type="text"
         name="website"
@@ -475,11 +484,11 @@ export function ContactForm({
 
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted">
         <span className="inline-flex items-center gap-1.5">
-          <ArrowRight className="h-3 w-3 text-accent" aria-hidden="true" />
+          <ArrowRight className="h-3 w-3 text-accent-text" aria-hidden="true" />
           Typical reply within one business day
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <Mail className="h-3 w-3 text-accent" aria-hidden="true" />
+          <Mail className="h-3 w-3 text-accent-text" aria-hidden="true" />
           {site.email}
         </span>
       </div>

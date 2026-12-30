@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, MessageCircle } from "lucide-react";
-import { site } from "@/data/site";
+import { whatsappMessageHref } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 export function MobileCTA() {
@@ -31,18 +31,18 @@ export function MobileCTA() {
         <Link
           href="/contact"
           data-event="conversation_click_mobile"
-          className="flex h-12 flex-1 items-center justify-center gap-2 rounded-none bg-accent text-[10px] font-semibold uppercase tracking-[0.14em] text-white dark:text-[#1c0710]"
+          className="flex h-12 flex-1 items-center justify-center gap-2 rounded-none bg-accent text-[10px] font-semibold uppercase tracking-[0.14em] text-accent-foreground"
         >
           Start a conversation
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
         <a
-          href={site.whatsappUrl}
+          href={whatsappMessageHref}
           target="_blank"
           rel="noreferrer noopener"
           aria-label="Chat on WhatsApp"
           data-event="whatsapp_click_mobile"
-          className="grid h-12 w-12 shrink-0 place-items-center rounded-none border border-line bg-surface text-[#25D366]"
+          className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-line bg-surface text-[#25D366]"
         >
           <MessageCircle className="h-5 w-5" aria-hidden="true" />
         </a>

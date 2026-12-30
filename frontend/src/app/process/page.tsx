@@ -81,21 +81,21 @@ export default function ProcessPage() {
           </>
         }
         aside={
-          <div className="rounded-2xl border border-line bg-background/80 p-5 shadow-[0_24px_60px_-50px_rgba(8,13,26,0.35)] backdrop-blur-md sm:p-6 dark:border-white/10 dark:bg-[#0b0f1d]/75 dark:shadow-none">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted dark:text-slate-400">
+          <div className="rounded-2xl border border-line bg-background/80 p-5 shadow-[0_24px_60px_-50px_rgba(8,13,26,0.35)] backdrop-blur-md sm:p-6 dark:border-line dark:bg-surface/75 dark:shadow-none">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted dark:text-white/55">
               The shape of a project
             </p>
             <div className="mt-5 space-y-3">
               {["Scope", "Design", "Build", "Launch"].map((phase, index) => (
                 <div
                   key={phase}
-                  className="flex items-center gap-3 border-b border-line pb-3 text-sm last:border-0 last:pb-0 dark:border-white/10"
+                  className="flex items-center gap-3 border-b border-line pb-3 text-sm last:border-0 last:pb-0 dark:border-line"
                 >
-                  <span className="grid h-6 w-6 place-items-center rounded-full border border-line text-[9px] text-accent dark:border-white/10 dark:text-cyan-300">
+                  <span className="grid h-6 w-6 place-items-center rounded-full border border-line text-[9px] text-accent-text dark:border-line dark:text-accent-text">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className="text-foreground/80 dark:text-slate-300">{phase}</span>
-                  <span className="ml-auto text-[10px] text-muted/70 dark:text-slate-500">
+                  <span className="text-foreground/80 dark:text-white/70">{phase}</span>
+                  <span className="ml-auto text-[10px] text-muted/70 dark:text-white/45">
                     {index === 0
                       ? "Week 1"
                       : index === 1
@@ -107,10 +107,10 @@ export default function ProcessPage() {
                 </div>
               ))}
             </div>
-            <p className="mt-5 border-t border-line pt-4 text-xs leading-5 text-muted dark:border-white/10 dark:text-slate-400">
+            <p className="mt-5 border-t border-line pt-4 text-xs leading-5 text-muted dark:border-line dark:text-white/55">
               Timelines vary with scope. Your proposal shows the real dates.
             </p>
-            <p className="mt-2 text-xs text-muted/70 dark:text-slate-500">
+            <p className="mt-2 text-xs text-muted/70 dark:text-white/45">
               {site.location} · {site.availability}
             </p>
           </div>
@@ -135,13 +135,13 @@ export default function ProcessPage() {
             <ol className="space-y-5">
               {processSteps.map((step, index) => (
                 <li key={step.number} className="relative sm:pl-16">
-                  <span className="absolute left-0 top-6 hidden h-10 w-10 place-items-center rounded-full border border-line bg-surface font-display text-[11px] font-semibold text-accent sm:grid">
+                  <span className="absolute left-0 top-6 hidden h-10 w-10 place-items-center rounded-full border border-line bg-surface font-display text-[11px] font-semibold text-accent-text sm:grid">
                     {step.number}
                   </span>
                   <Reveal delay={Math.min(index * 0.03, 0.2)}>
                     <div className="rounded-2xl border border-line bg-surface/60 p-5 sm:p-6">
                       <div className="flex flex-wrap items-center gap-3">
-                        <span className="font-display text-[11px] font-semibold text-accent sm:hidden">
+                        <span className="font-display text-[11px] font-semibold text-accent-text sm:hidden">
                           {step.number}
                         </span>
                         <h3 className="text-lg font-semibold tracking-tight text-foreground">
@@ -203,7 +203,7 @@ export default function ProcessPage() {
                 return (
                   <Reveal key={promise.title} delay={index * 0.05}>
                     <div className="flex gap-4 rounded-2xl border border-line bg-background/40 p-5">
-                      <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
+                      <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-text">
                         <PromiseIcon className="h-4 w-4" aria-hidden="true" />
                       </span>
                       <div>
@@ -229,7 +229,7 @@ export default function ProcessPage() {
             <div className="rounded-2xl border border-line bg-surface/60 p-6 sm:p-8">
               <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
                 <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent-text">
                     A note on flexibility
                   </p>
                   <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
@@ -246,7 +246,7 @@ export default function ProcessPage() {
                         key={item}
                         className="inline-flex items-center gap-1.5 rounded-full border border-line bg-background/50 px-3 py-1.5"
                       >
-                        <Check className="h-3 w-3 text-accent" aria-hidden="true" />
+                        <Check className="h-3 w-3 text-accent-text" aria-hidden="true" />
                         {item}
                       </span>
                     ),

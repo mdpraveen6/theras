@@ -10,7 +10,7 @@ export function ThemeToggle({ className }: { className?: string }) {
     root.style.colorScheme = isDark ? "dark" : "light";
 
     const themeColor = document.querySelector('meta[name="theme-color"]');
-    themeColor?.setAttribute("content", isDark ? "#0d0910" : "#f5f7fb");
+    themeColor?.setAttribute("content", isDark ? "#0a0614" : "#f5f7fb");
 
     try {
       window.localStorage.setItem("theme", isDark ? "dark" : "light");
@@ -26,7 +26,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label="Toggle color theme"
       title="Toggle color theme"
       className={cn(
-        "relative grid h-10 w-10 place-items-center rounded-none border border-line bg-transparent text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "relative grid h-10 w-10 place-items-center rounded-none border border-line bg-transparent text-foreground transition-colors hover:border-accent-text hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         className,
       )}
     >

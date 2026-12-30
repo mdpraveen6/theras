@@ -85,21 +85,21 @@ export default function BlogPage() {
           </>
         }
         aside={
-          <div className="rounded-2xl border border-line bg-background/80 p-5 shadow-[0_24px_60px_-50px_rgba(8,13,26,0.35)] backdrop-blur-md sm:p-6 dark:border-white/10 dark:bg-[#0b0f1d]/75 dark:shadow-none">
-            <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted dark:text-slate-400">
-              <Info className="h-3.5 w-3.5 text-accent dark:text-cyan-300" aria-hidden="true" />
+          <div className="rounded-2xl border border-line bg-background/80 p-5 shadow-[0_24px_60px_-50px_rgba(8,13,26,0.35)] backdrop-blur-md sm:p-6 dark:border-line dark:bg-surface/75 dark:shadow-none">
+            <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted dark:text-white/55">
+              <Info className="h-3.5 w-3.5 text-accent-text" aria-hidden="true" />
               Sample content notice
             </p>
-            <p className="mt-4 text-sm leading-6 text-foreground/80 dark:text-slate-300">
+            <p className="mt-4 text-sm leading-6 text-foreground/80 dark:text-white/70">
               The three articles below are clearly labelled sample content for
               this new site preview. They are written to demonstrate the
               editorial system, not attributed to named employees or passed off
               as client results.
             </p>
-            <p className="mt-3 text-sm leading-6 text-muted dark:text-slate-400">
+            <p className="mt-3 text-sm leading-6 text-muted dark:text-white/55">
               Replace or approve them before the production launch.
             </p>
-            <p className="mt-5 border-t border-line pt-4 text-xs text-muted/80 dark:border-white/10 dark:text-slate-500">
+            <p className="mt-5 border-t border-line pt-4 text-xs text-muted/80 dark:border-line dark:text-white/45">
               {site.location} · {site.availability}
             </p>
           </div>
@@ -110,7 +110,7 @@ export default function BlogPage() {
         <section className="pt-16 sm:pt-20">
           <Container>
             <Reveal>
-              <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-accent">
+              <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-accent-text">
                 Featured insight
               </p>
               <Link
@@ -120,6 +120,8 @@ export default function BlogPage() {
                 <BlogCover
                   category={featured.category}
                   title={featured.title}
+                  image={featured.image}
+                  imageAlt={featured.imageAlt}
                   className="h-full min-h-[240px]"
                 />
                 <div className="flex flex-col justify-center p-5 sm:p-8">
@@ -140,7 +142,7 @@ export default function BlogPage() {
                   <p className="mt-3 text-sm leading-7 text-muted sm:text-[15px]">
                     {featured.excerpt}
                   </p>
-                  <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent">
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent-text">
                     Read the article
                     <ArrowUpRight
                       className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

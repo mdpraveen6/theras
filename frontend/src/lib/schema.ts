@@ -116,6 +116,8 @@ export function projectSchema(project: Project) {
     },
     dateCreated: project.year,
     keywords: project.tech.join(", "),
+    ...(project.image ? { image: `${site.url}${project.image}` } : {}),
+    ...(project.liveUrl ? { sameAs: project.liveUrl } : {}),
   };
 }
 

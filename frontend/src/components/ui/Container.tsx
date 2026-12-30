@@ -25,11 +25,11 @@ export function Eyebrow({
   return (
     <p
       className={cn(
-        "flex items-center gap-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-accent",
+        "flex items-center gap-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-accent-text",
         className,
       )}
     >
-      <span className="h-px w-6 bg-accent" aria-hidden="true" />
+      <span className="h-px w-6 bg-accent-text" aria-hidden="true" />
       {children}
     </p>
   );
@@ -46,8 +46,8 @@ export function Badge({
 }) {
   const tones = {
     neutral: "border-line bg-surface/70 text-muted",
-    accent: "border-accent/30 bg-accent-soft text-accent",
-    warm: "border-brand/30 bg-brand-soft text-brand",
+    accent: "border-accent/30 bg-accent-soft text-accent-text",
+    warm: "border-brand/30 bg-brand-soft text-brand dark:text-accent-text",
   };
 
   return (

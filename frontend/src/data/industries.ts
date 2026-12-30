@@ -1,5 +1,17 @@
 import type { Industry } from "@/types";
 
+/**
+ * Home-page sector card imagery — all stored locally as optimised WebP.
+ * Sector photography via Unsplash (free Unsplash License):
+ * - E-commerce: clothing boutique (photo-1567401893414-76b7b1e5a7a5)
+ * - SaaS: developers at work (photo-1551434678-e076c223a692)
+ * - Healthcare: clinician with patient (photo-1631217868264-e5b90bb7e133)
+ * - Real estate: modern home (photo-1600585154340-be6161a56a0c)
+ * - Education: students collaborating (photo-1522202176988-66273c2fd55f)
+ * - Restaurants: dining room (photo-1517248135467-4c7edcad34c4)
+ * - Legal: law library (photo-1505664194779-8beaceb93744)
+ * - Finance: consulting desk (photo-1454165804606-c3d57bc86b40)
+ */
 export const industries: Industry[] = [
   {
     slug: "ecommerce-retail",
@@ -7,6 +19,10 @@ export const industries: Industry[] = [
     icon: "shopping-bag",
     summary:
       "AI that answers product questions, recovers carts, and turns browsers into buyers.",
+    image: "/images/industries/ecommerce-retail.webp",
+    imageAlt:
+      "Curated fashion boutique with seasonal collections displayed on rails and shelves",
+    imagePosition: "50% 44%",
     challenges: [
       "Product questions go unanswered and shoppers leave.",
       "Cart abandonment is high and follow-up is manual.",
@@ -27,6 +43,10 @@ export const industries: Industry[] = [
     icon: "rocket",
     summary:
       "Demo booking, lead qualification, and onboarding flows that scale without a sales team.",
+    image: "/images/industries/saas-startups.webp",
+    imageAlt:
+      "Two product team members working at their desks in a bright startup office",
+    imagePosition: "50% 42%",
     challenges: [
       "The product story is hard to explain quickly.",
       "Demo requests arrive without qualification.",
@@ -51,6 +71,10 @@ export const industries: Industry[] = [
     icon: "heart-pulse",
     summary:
       "Automated appointment booking, patient FAQs, and reminders that protect staff time.",
+    image: "/images/industries/healthcare-wellness.webp",
+    imageAlt:
+      "A smiling clinician talking with a patient in a bright consultation room",
+    imagePosition: "50% 35%",
     challenges: [
       "Staff repeat the same questions all day.",
       "After-hours enquiries wait until morning.",
@@ -71,6 +95,10 @@ export const industries: Industry[] = [
     icon: "home",
     summary:
       "AI that qualifies buyers, books viewings, and follows up before interest goes cold.",
+    image: "/images/industries/real-estate.webp",
+    imageAlt:
+      "Contemporary timber and glass home glowing at dusk beside a mature tree",
+    imagePosition: "50% 55%",
     challenges: [
       "Enquiries arrive from many channels and get lost.",
       "Buyers are not qualified before a viewing.",
@@ -91,6 +119,10 @@ export const industries: Industry[] = [
     icon: "graduation-cap",
     summary:
       "Enrollment automation, course FAQ agents, and nurture sequences that fill cohorts.",
+    image: "/images/industries/education-coaching.webp",
+    imageAlt:
+      "Students collaborating around laptops during a coaching session",
+    imagePosition: "50% 42%",
     challenges: [
       "Prospects ask the same course questions repeatedly.",
       "Enrollment follows up manually across DMs and email.",
@@ -111,6 +143,10 @@ export const industries: Industry[] = [
     icon: "utensils",
     summary:
       "Reservations, menu questions, and catering enquiries handled around the clock.",
+    image: "/images/industries/restaurants-food.webp",
+    imageAlt:
+      "Moody restaurant dining room with tables set for evening service",
+    imagePosition: "50% 55%",
     challenges: [
       "Phone calls interrupt service.",
       "Menu and reservation questions repeat all day.",
@@ -131,6 +167,10 @@ export const industries: Industry[] = [
     icon: "scale",
     summary:
       "Automated intake forms, consultation booking, and client nurturing that protects billable time.",
+    image: "/images/industries/legal-professional-services.webp",
+    imageAlt:
+      "Law library with rows of leather-bound legal volumes and classical busts",
+    imagePosition: "50% 45%",
     challenges: [
       "Intake is manual and inconsistent.",
       "Prospects are not qualified before a consultation.",
@@ -151,6 +191,10 @@ export const industries: Industry[] = [
     icon: "landmark",
     summary:
       "Lead qualification, document collection, and smart follow-ups that turn visitors into consultations.",
+    image: "/images/industries/finance-consulting.webp",
+    imageAlt:
+      "Consultant reviewing financial reports and charts beside a laptop",
+    imagePosition: "50% 50%",
     challenges: [
       "High-value enquiries need careful qualification.",
       "Document collection is slow and fragmented.",

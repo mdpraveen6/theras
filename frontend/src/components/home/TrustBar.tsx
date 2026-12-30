@@ -1,5 +1,4 @@
 import { Container } from "@/components/ui/Container";
-import { Stagger, StaggerItem } from "@/components/ui/motion/Stagger";
 import { cn } from "@/lib/utils";
 
 const facts = [
@@ -42,9 +41,9 @@ export function TrustBar() {
       className="relative border-b border-line bg-background dark:border-white/10"
     >
       <Container>
-        <Stagger stagger={0.08} className="grid sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4">
           {facts.map((fact, index) => (
-            <StaggerItem
+            <div
               key={fact.label}
               className={cn(
                 "group relative py-7 sm:py-8 lg:py-9",
@@ -64,12 +63,12 @@ export function TrustBar() {
                   {String(index + 1).padStart(2, "0")}
                 </span>
               </p>
-              <p className="mt-3 max-w-[15rem] text-[20px] font-light leading-[1.2] tracking-[-0.025em] text-foreground transition-colors duration-300 group-hover:text-accent sm:text-[22px]">
+              <p className="mt-3 max-w-[15rem] text-[20px] font-light leading-[1.2] tracking-[-0.025em] text-foreground transition-colors duration-300 group-hover:text-accent-text sm:text-[22px]">
                 {fact.value}
               </p>
-            </StaggerItem>
+            </div>
           ))}
-        </Stagger>
+        </div>
       </Container>
     </section>
   );

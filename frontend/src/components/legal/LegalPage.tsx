@@ -5,7 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { site } from "@/data/site";
+import { emailHref, site, whatsappMessageHref } from "@/data/site";
 import { breadcrumbSchema } from "@/lib/schema";
 
 export type LegalSection = {
@@ -53,7 +53,7 @@ export function LegalPage({
                       <li key={section.id}>
                         <a
                           href={`#${section.id}`}
-                          className="text-muted transition-colors hover:text-accent"
+                          className="text-muted transition-colors hover:text-accent-text"
                         >
                           {section.title}
                         </a>
@@ -118,24 +118,26 @@ export function LegalPage({
 
               <Reveal>
                 <div className="mt-12 rounded-2xl border border-line bg-surface/60 p-5 sm:p-6">
-                  <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
+                  <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-accent-text">
                     <Info className="h-3.5 w-3.5" aria-hidden="true" />
                     Questions about this document?
                   </p>
                   <p className="mt-3 text-sm leading-6 text-muted">
                     Email{" "}
                     <a
-                      href={`mailto:${site.email}`}
-                      className="font-medium text-accent underline-offset-4 hover:underline"
+                      href={emailHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-accent-text underline-offset-4 hover:underline"
                     >
                       {site.email}
                     </a>{" "}
                     or message{" "}
                     <a
-                      href={site.whatsappUrl}
+                      href={whatsappMessageHref}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="font-medium text-accent underline-offset-4 hover:underline"
+                      className="font-medium text-accent-text underline-offset-4 hover:underline"
                     >
                       {site.phoneDisplay}
                     </a>{" "}

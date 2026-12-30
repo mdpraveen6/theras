@@ -7,7 +7,7 @@ import { ArrowRight, ChevronDown, X } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { navItems, site, socialLinks, whatsappMessageHref } from "@/data/site";
+import { emailHref, navItems, site, socialLinks, whatsappMessageHref } from "@/data/site";
 import { services } from "@/data/services";
 import { cn } from "@/lib/utils";
 
@@ -69,7 +69,7 @@ function MobileMenuPanel({ onClose, pathname }: Omit<MobileMenuProps, "open">) {
           type="button"
           onClick={onClose}
           aria-label="Close menu"
-          className="grid h-10 w-10 place-items-center rounded-none border border-line text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="grid h-10 w-10 place-items-center rounded-none border border-line text-foreground transition-colors hover:border-accent-text hover:text-accent-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
@@ -86,8 +86,8 @@ function MobileMenuPanel({ onClose, pathname }: Omit<MobileMenuProps, "open">) {
                     onClick={() => setServicesOpen((value) => !value)}
                     aria-expanded={servicesOpen}
                     className={cn(
-                      "flex w-full items-center justify-between py-4 text-left text-[19px] font-medium uppercase tracking-[0.04em] transition-colors hover:text-accent",
-                      isActive("/services") ? "text-accent" : "text-foreground",
+                      "flex w-full items-center justify-between py-4 text-left text-[19px] font-medium uppercase tracking-[0.04em] transition-colors hover:text-accent-text",
+                      isActive("/services") ? "text-accent-text" : "text-foreground",
                     )}
                   >
                     Services
@@ -112,7 +112,7 @@ function MobileMenuPanel({ onClose, pathname }: Omit<MobileMenuProps, "open">) {
                         <Link
                           href="/services"
                           onClick={onClose}
-                          className="bg-surface px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent"
+                          className="bg-surface px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent-text"
                         >
                           All services
                         </Link>
@@ -125,7 +125,7 @@ function MobileMenuPanel({ onClose, pathname }: Omit<MobileMenuProps, "open">) {
                           >
                             <Icon
                               name={service.icon}
-                              className="h-4 w-4 text-accent"
+                              className="h-4 w-4 text-accent-text"
                             />
                             {service.name}
                           </Link>
@@ -140,8 +140,8 @@ function MobileMenuPanel({ onClose, pathname }: Omit<MobileMenuProps, "open">) {
                     href={item.href}
                     onClick={onClose}
                     className={cn(
-                      "flex items-center justify-between py-4 text-[19px] font-medium uppercase tracking-[0.04em] transition-colors hover:text-accent",
-                      isActive(item.href) ? "text-accent" : "text-foreground",
+                      "flex items-center justify-between py-4 text-[19px] font-medium uppercase tracking-[0.04em] transition-colors hover:text-accent-text",
+                      isActive(item.href) ? "text-accent-text" : "text-foreground",
                     )}
                   >
                     {item.label}
@@ -172,18 +172,20 @@ function MobileMenuPanel({ onClose, pathname }: Omit<MobileMenuProps, "open">) {
         </div>
 
         <div className="mt-10 border-t border-line pt-6">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent-text">
             Contact
           </p>
           <div className="mt-4 grid gap-2.5 text-sm text-muted">
             <a
-              href={`mailto:${site.email}`}
+              href={emailHref}
+              target="_blank"
+              rel="noopener noreferrer"
               className="underline-offset-4 hover:text-foreground hover:underline"
             >
               {site.email}
             </a>
             <a
-              href={site.whatsappUrl}
+              href={whatsappMessageHref}
               target="_blank"
               rel="noreferrer noopener"
               className="underline-offset-4 hover:text-foreground hover:underline"
@@ -203,7 +205,7 @@ function MobileMenuPanel({ onClose, pathname }: Omit<MobileMenuProps, "open">) {
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label={social.label}
-                className="grid h-10 w-10 place-items-center rounded-none border border-line text-muted transition-colors hover:border-accent hover:text-accent"
+                className="grid h-10 w-10 place-items-center rounded-none border border-line text-muted transition-colors hover:border-accent-text hover:text-accent-text"
               >
                 <Icon name={social.icon} className="h-4 w-4" />
               </a>

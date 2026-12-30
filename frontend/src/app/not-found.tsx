@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { WaveArt } from "@/components/ui/WaveArt";
-import { site } from "@/data/site";
+import { emailHref, site } from "@/data/site";
 
 const quickLinks = [
   { label: "Services", href: "/services" },
@@ -33,7 +33,7 @@ export default function NotFound() {
             sizes="100vw"
             className="object-cover object-[72%_42%] opacity-70"
           />
-          <div className="absolute inset-0 bg-[radial-gradient(78%_78%_at_50%_46%,rgba(5,7,15,0.95)_0%,rgba(5,7,15,0.82)_54%,rgba(5,7,15,0.42)_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(78%_78%_at_50%_46%,rgba(10,6,20,0.95)_0%,rgba(10,6,20,0.82)_54%,rgba(10,6,20,0.42)_100%)]" />
         </div>
         <div className="home-canvas-grain absolute inset-0" />
         <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-background to-transparent" />
@@ -50,7 +50,7 @@ export default function NotFound() {
             </p>
 
             <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-[11px] font-medium text-muted">
-              <Compass className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+              <Compass className="h-3.5 w-3.5 text-accent-text" aria-hidden="true" />
               Page not found
             </div>
 
@@ -94,7 +94,9 @@ export default function NotFound() {
               <Mail className="h-3.5 w-3.5" aria-hidden="true" />
               Still stuck?{" "}
               <a
-                href={`mailto:${site.email}`}
+                href={emailHref}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-foreground/80 underline-offset-4 hover:underline"
               >
                 {site.email}

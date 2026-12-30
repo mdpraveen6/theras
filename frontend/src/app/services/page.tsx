@@ -71,29 +71,29 @@ export default function ServicesPage() {
           </>
         }
         aside={
-          <div className="rounded-2xl border border-line bg-background/80 p-5 shadow-[0_24px_60px_-50px_rgba(8,13,26,0.35)] backdrop-blur-md sm:p-6 dark:border-white/10 dark:bg-[#0b0f1d]/75 dark:shadow-none">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted dark:text-slate-400">
+          <div className="rounded-2xl border border-line bg-background/80 p-5 shadow-[0_24px_60px_-50px_rgba(8,13,26,0.35)] backdrop-blur-md sm:p-6 dark:border-line dark:bg-surface/75 dark:shadow-none">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted dark:text-white/55">
               At a glance
             </p>
             <dl className="mt-5 space-y-4 text-sm">
-              <div className="flex items-center justify-between gap-4 border-b border-line pb-4 dark:border-white/10">
-                <dt className="text-muted dark:text-slate-400">Capabilities</dt>
+              <div className="flex items-center justify-between gap-4 border-b border-line pb-4 dark:border-line">
+                <dt className="text-muted dark:text-white/55">Capabilities</dt>
                 <dd className="font-medium text-foreground dark:text-white">6 focused services</dd>
               </div>
-              <div className="flex items-center justify-between gap-4 border-b border-line pb-4 dark:border-white/10">
-                <dt className="text-muted dark:text-slate-400">Typical delivery</dt>
+              <div className="flex items-center justify-between gap-4 border-b border-line pb-4 dark:border-line">
+                <dt className="text-muted dark:text-white/55">Typical delivery</dt>
                 <dd className="font-medium text-foreground dark:text-white">{site.typicalDelivery}</dd>
               </div>
-              <div className="flex items-center justify-between gap-4 border-b border-line pb-4 dark:border-white/10">
-                <dt className="text-muted dark:text-slate-400">Engagements</dt>
+              <div className="flex items-center justify-between gap-4 border-b border-line pb-4 dark:border-line">
+                <dt className="text-muted dark:text-white/55">Engagements</dt>
                 <dd className="font-medium text-foreground dark:text-white">Starter · Growth · Custom</dd>
               </div>
               <div className="flex items-center justify-between gap-4">
-                <dt className="text-muted dark:text-slate-400">Pricing</dt>
+                <dt className="text-muted dark:text-white/55">Pricing</dt>
                 <dd className="font-medium text-foreground dark:text-white">Quoted from scope</dd>
               </div>
             </dl>
-            <p className="mt-5 border-t border-line pt-4 text-xs text-muted dark:border-white/10 dark:text-slate-400">
+            <p className="mt-5 border-t border-line pt-4 text-xs text-muted dark:border-line dark:text-white/55">
               {site.location} · {site.availability}
             </p>
           </div>
@@ -139,7 +139,7 @@ export default function ServicesPage() {
               >
                 <div>
                   <div className="flex items-center gap-3">
-                    <span className="grid h-10 w-10 place-items-center rounded-xl border border-line bg-surface text-accent">
+                    <span className="grid h-10 w-10 place-items-center rounded-xl border border-line bg-surface text-accent-text">
                       <Icon name={service.icon} className="h-4.5 w-4.5" />
                     </span>
                     <span className="font-display text-xs font-semibold text-muted/60">
@@ -149,7 +149,7 @@ export default function ServicesPage() {
                   <h3 className="mt-4 text-xl font-semibold tracking-tight text-foreground">
                     {service.name}
                   </h3>
-                  <p className="mt-1.5 text-sm text-accent">{service.tagline}</p>
+                  <p className="mt-1.5 text-sm text-accent-text">{service.tagline}</p>
                 </div>
 
                 <div>
@@ -163,7 +163,7 @@ export default function ServicesPage() {
                         className="flex items-start gap-2 text-[13px] leading-5 text-foreground/90"
                       >
                         <Check
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent"
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-text"
                           aria-hidden="true"
                         />
                         {item}
@@ -187,7 +187,7 @@ export default function ServicesPage() {
                   </p>
                   <Link
                     href={`/services/${service.slug}`}
-                    className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-accent hover:underline"
+                    className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-accent-text hover:underline"
                   >
                     Explore {service.shortName}
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -244,7 +244,7 @@ export default function ServicesPage() {
                         className="flex items-start gap-2 text-[13px] leading-5 text-foreground/90"
                       >
                         <Check
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent"
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-text"
                           aria-hidden="true"
                         />
                         {highlight}
@@ -281,7 +281,7 @@ export default function ServicesPage() {
                       <th scope="col" className="px-5 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                         Starter
                       </th>
-                      <th scope="col" className="px-5 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+                      <th scope="col" className="px-5 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-accent-text">
                         Growth
                       </th>
                       <th scope="col" className="px-5 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-muted">

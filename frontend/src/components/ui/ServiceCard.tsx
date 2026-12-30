@@ -26,7 +26,7 @@ export function ServiceCard({
         className="absolute -right-16 -top-16 h-36 w-36 rounded-full bg-brand/10 blur-3xl transition-opacity duration-300 group-hover:opacity-100 sm:opacity-0"
       />
       <div className="flex items-start justify-between gap-3">
-        <span className="grid h-11 w-11 place-items-center rounded-xl border border-line bg-background/70 text-accent transition-colors group-hover:border-accent/40">
+        <span className="grid h-11 w-11 place-items-center rounded-xl border border-line bg-background/70 text-accent-text transition-colors group-hover:border-accent/40">
           <Icon name={service.icon} className="h-5 w-5" />
         </span>
         <span className="font-display text-xs font-semibold text-muted/60">
@@ -41,7 +41,7 @@ export function ServiceCard({
         {service.summary}
       </p>
 
-      <span className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-accent">
+      <span className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-accent-text">
         Explore service
         <ArrowUpRight
           className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

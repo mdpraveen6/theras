@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage, type LegalSection } from "@/components/legal/LegalPage";
-import { site } from "@/data/site";
+import { emailHref, site, whatsappMessageHref } from "@/data/site";
 import { SITE_UPDATED } from "@/lib/constants";
 import { formatDate } from "@/lib/utils";
 import { buildMetadata } from "@/lib/seo";
@@ -35,7 +35,13 @@ const sections: LegalSection[] = [
         </p>
         <p>
           For privacy questions or requests, contact us at{" "}
-          <a href={`mailto:${site.email}`}>{site.email}</a>.
+          <a
+              href={emailHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {site.email}
+            </a>.
         </p>
       </>
     ),
@@ -301,7 +307,13 @@ const sections: LegalSection[] = [
         </p>
         <p>
           To make a request, email{" "}
-          <a href={`mailto:${site.email}`}>{site.email}</a>. We may need to
+          <a
+              href={emailHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {site.email}
+            </a>. We may need to
           verify your identity before responding. We aim to respond within the
           time required by applicable law.
         </p>
@@ -328,7 +340,13 @@ const sections: LegalSection[] = [
         </p>
         <p>
           If you believe your information has been compromised, contact us
-          immediately at <a href={`mailto:${site.email}`}>{site.email}</a>.
+          immediately at <a
+              href={emailHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {site.email}
+            </a>.
         </p>
       </>
     ),
@@ -365,12 +383,18 @@ const sections: LegalSection[] = [
         <p>For any question about this policy or your information:</p>
         <ul>
           <li>
-            Email: <a href={`mailto:${site.email}`}>{site.email}</a>
+            Email: <a
+              href={emailHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {site.email}
+            </a>
           </li>
           <li>
             WhatsApp / phone:{" "}
             <a
-              href={site.whatsappUrl}
+              href={whatsappMessageHref}
               target="_blank"
               rel="noreferrer noopener"
             >

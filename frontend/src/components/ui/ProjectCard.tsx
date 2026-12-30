@@ -13,14 +13,17 @@ export function ProjectCard({
   className?: string;
 }) {
   return (
-    <Link
-      href={`/portfolio/${project.slug}`}
+    <article
       className={cn(
-        "group card-hover flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface/60 p-2.5",
+        "group card-hover relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface/60 p-2.5",
         className,
       )}
     >
-      <ProjectVisual visual={project.visual} />
+      <ProjectVisual
+        visual={project.visual}
+        image={project.image}
+        imageAlt={project.imageAlt}
+      />
 
       <div className="flex flex-1 flex-col p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -50,14 +53,33 @@ export function ProjectCard({
           ))}
         </div>
 
-        <span className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-accent">
-          View case study
-          <ArrowUpRight
-            className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            aria-hidden="true"
-          />
-        </span>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+          <Link
+            href={`/portfolio/${project.slug}`}
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-accent-text after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            View case study
+            <ArrowUpRight
+              className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </Link>
+          {project.liveUrl ? (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.name} — ${
+                project.status === "Live demo" ? "live demo" : "live site"
+              } (opens in a new tab)`}
+              className="relative z-10 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-foreground transition-colors hover:text-accent-text"
+            >
+              {project.status === "Live demo" ? "Live demo" : "Live site"}
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          ) : null}
+        </div>
       </div>
-    </Link>
+    </article>
   );
 }

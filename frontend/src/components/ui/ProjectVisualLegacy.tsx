@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   ArrowUpRight,
   Bot,
@@ -220,6 +221,87 @@ function CommerceVisual() {
   );
 }
 
+function RestaurantVisual() {
+  const bars = [42, 58, 50, 74, 64, 88, 78];
+  return (
+    <div className="relative flex h-full flex-col bg-[#070b14]">
+      <BrowserChrome label="restaurant-os.app" />
+      <div className="flex flex-1 gap-3 p-4 sm:p-5">
+        <div className="flex-1">
+          <p className="text-[5px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+            Live service
+          </p>
+          <p className="mt-1 text-[13px] font-semibold leading-tight text-white">
+            The whole shift, on one screen.
+          </p>
+
+          <div className="mt-2.5 grid grid-cols-3 gap-1.5">
+            {[
+              ["Sales", "128k"],
+              ["Orders", "342"],
+              ["Open tickets", "14"],
+            ].map(([label, value]) => (
+              <div
+                key={label}
+                className="rounded border border-white/[0.06] bg-white/[0.02] p-1.5"
+              >
+                <p className="text-[5px] text-slate-500">{label}</p>
+                <p className="text-[8px] font-semibold text-white">{value}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-1.5 rounded border border-white/[0.06] bg-white/[0.02] p-2">
+            <div className="flex items-center justify-between">
+              <p className="text-[5.5px] text-slate-400">Hourly covers</p>
+              <p className="text-[5px] text-emerald-300">Live</p>
+            </div>
+            <div className="mt-2 flex h-9 items-end gap-1">
+              {bars.map((height, index) => (
+                <span
+                  key={index}
+                  style={{ height: `${height}%` }}
+                  className={cn(
+                    "flex-1 rounded-sm",
+                    index === bars.length - 1 ? "bg-emerald-400" : "bg-white/10",
+                  )}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="hidden w-[36%] flex-col rounded-lg border border-white/[0.07] bg-white/[0.03] p-2 sm:flex">
+          <p className="text-[5.5px] uppercase tracking-[0.14em] text-slate-500">
+            Kitchen flow
+          </p>
+          <div className="mt-1.5 space-y-1">
+            {["Table 12 · 2 mains", "Table 07 · starters", "Takeaway · ready"].map(
+              (item, index) => (
+                <div
+                  key={item}
+                  className={cn(
+                    "rounded px-1.5 py-1 text-[5.5px]",
+                    index === 0
+                      ? "bg-emerald-400/15 text-emerald-100"
+                      : "bg-white/[0.04] text-slate-300",
+                  )}
+                >
+                  {item}
+                </div>
+              ),
+            )}
+          </div>
+          <div className="mt-auto flex items-center gap-1 rounded border border-emerald-400/20 bg-emerald-400/[0.07] px-1.5 py-1">
+            <Check className="h-2 w-2 text-emerald-300" />
+            <span className="text-[5px] text-emerald-200">Stock synced</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ClinicVisual() {
   return (
     <div className="relative flex h-full flex-col bg-[#060f0f]">
@@ -395,24 +477,39 @@ function SaasVisual() {
 
 export function ProjectVisual({
   visual,
+  image,
+  imageAlt,
   className,
 }: {
   visual: ProjectVisualType;
+  image?: string;
+  imageAlt?: string;
   className?: string;
 }) {
   return (
     <div
       className={cn(
-        "relative aspect-[16/11] w-full overflow-hidden rounded-none border border-black/15 bg-[#070b17] dark:border-white/10",
+        "relative aspect-[16/11] w-full overflow-hidden rounded-none border border-black/15 bg-[#070b17] dark:border-line",
         className,
       )}
     >
-      <div className="relative h-full">
-        {visual === "agency" ? <AgencyVisual /> : null}
-        {visual === "commerce" ? <CommerceVisual /> : null}
-        {visual === "clinic" ? <ClinicVisual /> : null}
-        {visual === "saas" ? <SaasVisual /> : null}
-      </div>
+      {image ? (
+        <Image
+          src={image}
+          alt={imageAlt ?? ""}
+          fill
+          sizes="(min-width: 1280px) 430px, (min-width: 768px) 50vw, 100vw"
+          className="object-cover object-top"
+        />
+      ) : (
+        <div className="relative h-full">
+          {visual === "agency" ? <AgencyVisual /> : null}
+          {visual === "commerce" ? <CommerceVisual /> : null}
+          {visual === "clinic" ? <ClinicVisual /> : null}
+          {visual === "saas" ? <SaasVisual /> : null}
+          {visual === "restaurant" ? <RestaurantVisual /> : null}
+        </div>
+      )}
     </div>
   );
 }

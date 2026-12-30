@@ -72,7 +72,11 @@ export const services: Service[] = [
           "Every build is designed mobile-first and tested across phones, tablets, laptops, and large displays — not just shrunk down from desktop.",
       },
     ],
-    relatedProjects: ["theras-flagship", "aurora-commerce"],
+    relatedProjects: [
+      "theras-flagship",
+      "ai-restaurant-manager",
+      "aarogya-clinic",
+    ],
   },
   {
     slug: "ai-chatbots-automation",
@@ -218,7 +222,7 @@ export const services: Service[] = [
           "The agent can answer product and policy questions, and route order-specific requests to your team or support tooling.",
       },
     ],
-    relatedProjects: ["aurora-commerce"],
+    relatedProjects: [],
   },
   {
     slug: "seo-performance",
@@ -290,7 +294,7 @@ export const services: Service[] = [
           "We set up the event plan and configuration where access is provided. Ongoing reporting can be added as a support service.",
       },
     ],
-    relatedProjects: ["theras-flagship"],
+    relatedProjects: ["theras-flagship", "aarogya-clinic"],
   },
   {
     slug: "custom-web-applications",
@@ -363,7 +367,7 @@ export const services: Service[] = [
           "We work in milestones. Small refinements are handled within the agreed scope; larger changes are quoted transparently before work starts.",
       },
     ],
-    relatedProjects: ["northstar-saas-lead-engine"],
+    relatedProjects: ["northstar-saas-lead-engine", "ai-restaurant-manager"],
   },
   {
     slug: "maintenance-support",
@@ -433,7 +437,11 @@ export const services: Service[] = [
           "No. You can take the documented handover and manage the site yourself or with another team.",
       },
     ],
-    relatedProjects: ["theras-flagship", "aurora-commerce"],
+    relatedProjects: [
+      "theras-flagship",
+      "ai-restaurant-manager",
+      "aarogya-clinic",
+    ],
   },
 ];
 

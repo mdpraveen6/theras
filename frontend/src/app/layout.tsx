@@ -4,7 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ThemeScope } from "@/components/layout/ThemeScope";
-import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { ChatOrbButton } from "@/components/layout/ChatOrbButton";
 import { MobileCTA } from "@/components/layout/MobileCTA";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -88,7 +88,7 @@ export const viewport: Viewport = {
   colorScheme: "light dark",
 };
 
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');var dark=t==='dark';var r=document.documentElement;r.classList.toggle('dark',dark);r.style.colorScheme=dark?'dark':'light';var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',dark?'#0d0910':'#f5f7fb');}catch(e){}})();`;
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');var dark=t==='dark';var r=document.documentElement;r.classList.toggle('dark',dark);r.style.colorScheme=dark?'dark':'light';var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',dark?'#0a0614':'#f5f7fb');}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -113,7 +113,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Header />
           <main id="main">{children}</main>
           <Footer />
-          <WhatsAppButton />
+          <ChatOrbButton />
           <MobileCTA />
         </ThemeScope>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />

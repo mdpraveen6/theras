@@ -7,7 +7,7 @@ export const site = {
   description:
     "The RAS is an AI-powered web agency building custom websites, AI chatbots, automation systems, e-commerce experiences, and full-stack web applications that convert visitors into customers.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || fallbackUrl).replace(/\/$/, ""),
-  email: "therasagency@gmail.com",
+  email: "rishi@theras.in",
   phoneDisplay: "+91 96961 54450",
   phoneE164: "+919696154450",
   whatsappUrl: "https://wa.me/919696154450",
@@ -25,9 +25,10 @@ export const site = {
    * link. While null, "Book a call" points to WhatsApp so no dead widget ships.
    */
   bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL || null,
-  /** Flip to true once the backend contact endpoint is connected. */
-  formDeliveryEnabled:
-    process.env.NEXT_PUBLIC_CONTACT_FORM_ENABLED === "true",
+  /** Web3Forms access key used by the contact form (public by design). */
+  web3formsAccessKey:
+    process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ||
+    "5f510f87-5809-415f-8a12-41970dfec14a",
 } as const;
 
 export const navItems: NavItem[] = [
@@ -48,6 +49,18 @@ export const footerCompanyLinks: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
+export const whatsappMessage =
+  "Hello The RAS Team! \n" +
+  "I'm interested in starting a new project or exploring a business collaboration with your team. " +
+  "I would love to discuss my requirements and learn how we can work together.\n" +
+  "Looking forward to connecting with you!";
+
+export const whatsappMessageHref = `${site.whatsappUrl}?text=${encodeURIComponent(
+  whatsappMessage,
+)}`;
+
+export const bookingHref = site.bookingUrl ?? whatsappMessageHref;
+
 export const socialLinks: SocialLink[] = [
   {
     label: "LinkedIn",
@@ -66,16 +79,14 @@ export const socialLinks: SocialLink[] = [
   },
   {
     label: "WhatsApp",
-    href: "https://wa.me/919696154450",
+    href: whatsappMessageHref,
     icon: "phone",
   },
 ];
 
-export const bookingHref = site.bookingUrl ?? site.whatsappUrl;
-
-export const whatsappMessageHref = `${site.whatsappUrl}?text=${encodeURIComponent(
-  "Hi The RAS — I’d like to talk about a project.",
-)}`;
+export const emailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+  site.email,
+)}&su=${encodeURIComponent("Enquiry - The RAS")}`;
 
 export const legalLinks: NavItem[] = [
   { label: "Privacy policy", href: "/privacy-policy" },
