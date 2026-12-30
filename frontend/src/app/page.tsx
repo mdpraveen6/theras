@@ -140,7 +140,7 @@ export default function HomePage() {
               </p>
             </div>
           </Reveal>
-          <div className="mt-6 grid gap-5 lg:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-3">
             {liveBuilds.map((build, index) => (
               <Reveal
                 key={build.slug}

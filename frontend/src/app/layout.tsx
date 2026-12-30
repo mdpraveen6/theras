@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ThemeScope } from "@/components/layout/ThemeScope";
 import { ChatOrbButton } from "@/components/layout/ChatOrbButton";
 import { MobileCTA } from "@/components/layout/MobileCTA";
+import { MobileEmailLinkHandler } from "@/components/layout/MobileEmailLinkHandler";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
@@ -115,6 +116,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <ChatOrbButton />
           <MobileCTA />
+          <MobileEmailLinkHandler />
         </ThemeScope>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
       </body>

@@ -19,12 +19,12 @@ export function LiveBuildCard({
       rel="noopener noreferrer"
       aria-label={`${build.name} — ${build.status} at ${build.domain} (opens in a new tab)`}
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent/70 hover:shadow-[0_36px_80px_-54px_rgba(10,8,56,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:border-line dark:bg-surface dark:hover:shadow-none",
+        "group relative flex h-full w-full min-w-0 flex-col overflow-hidden border border-line bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent/70 hover:shadow-[0_36px_80px_-54px_rgba(10,8,56,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:border-line dark:bg-surface dark:hover:shadow-none",
         className,
       )}
     >
       {/* Browser chrome */}
-      <div className="flex items-center gap-2.5 border-b border-line bg-background/80 px-3.5 py-2.5 dark:border-line dark:bg-[#0b0718]">
+      <div className="flex min-w-0 items-center gap-2.5 border-b border-line bg-background/80 px-3.5 py-2.5 dark:border-line dark:bg-[#0b0718]">
         <span className="flex shrink-0 gap-1.5" aria-hidden="true">
           <span className="h-2 w-2 rounded-full bg-foreground/15 dark:bg-white/15" />
           <span className="h-2 w-2 rounded-full bg-foreground/15 dark:bg-white/15" />
